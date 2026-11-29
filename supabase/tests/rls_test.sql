@@ -23,11 +23,20 @@ select set_config('request.jwt.claims', '', true);
 do $$
 declare n int;
 begin
-  select count(*) into n from public.translations;
-  if n <> 0 then raise exception 'FAIL: anon sees % draft rows', n; end if;
-  update public.translations set status = 'verified' where id in (select id from t_ids);
-  get diagnostics n = row_count;
-  if n <> 0 then raise exception 'FAIL: anon updated % rows', n; end if;
+  -- "אין הרשאה" נחשב הצלחה: זה חוסם עוד יותר מ-RLS
+  begin
+    select count(*) into n from public.translations;
+    if n <> 0 then raise exception 'FAIL: anon sees % draft rows', n; end if;
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update public.translations set status = 'verified' where id in (select id from t_ids);
+    get diagnostics n = row_count;
+    if n <> 0 then raise exception 'FAIL: anon updated % rows', n; end if;
+  exception when insufficient_privilege then null;
+  end;
+  select count(*) into n from public.terms;
+  if n = 0 then raise exception 'FAIL: anon cannot read terms'; end if;
   begin
     perform public.review_translation((select min(id) from t_ids), 'approve');
     raise exception 'FAIL: anon could call review_translation';
@@ -64,9 +73,12 @@ begin
   select min(id) into v_id from t_ids;
   select count(*) into n from public.translations;
   if n = 0 then raise exception 'FAIL: validator sees no translations'; end if;
-  update public.translations set status = 'verified' where id = v_id;
-  get diagnostics n = row_count;
-  if n <> 0 then raise exception 'FAIL: direct update bypassed the audit log'; end if;
+  begin
+    update public.translations set status = 'verified' where id = v_id;
+    get diagnostics n = row_count;
+    if n <> 0 then raise exception 'FAIL: direct update bypassed the audit log'; end if;
+  exception when insufficient_privilege then null;
+  end;
 
   r := public.review_translation(v_id, 'approve');
   if r.status <> 'verified' or r.reviewer_name <> 'בודקת' then raise exception 'FAIL: approve did not apply'; end if;
