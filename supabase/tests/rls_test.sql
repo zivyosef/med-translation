@@ -13,8 +13,10 @@ insert into public.profiles (id, display_name, role) values
   ('00000000-0000-0000-0000-0000000000b2', 'ממתין', 'pending')
 on conflict (id) do update set role = excluded.role, display_name = excluded.display_name;
 
-create temp table t_ids as select id from public.translations where status = 'draft' order by id limit 2;
-grant select on t_ids to anon, authenticated;
+-- שני תרגומי טיוטה לבדיקה. נשמרים כהגדרה זמנית (לא טבלה) כדי שכל תפקיד יוכל לקרוא אותם
+select set_config('test.id1', (select min(id) from public.translations where status = 'draft')::text, true),
+       set_config('test.id2', (select min(id) from public.translations where status = 'draft'
+                               and id > (select min(id) from public.translations where status = 'draft'))::text, true);
 
 
 -- 1. אנונימי: לא רואה טיוטות, לא יכול לעדכן, לא יכול להפעיל את פונקציית התיקוף
@@ -30,7 +32,7 @@ begin
   exception when insufficient_privilege then null;
   end;
   begin
-    update public.translations set status = 'verified' where id in (select id from t_ids);
+    update public.translations set status = 'verified' where id in (current_setting('test.id1')::bigint, current_setting('test.id2')::bigint);
     get diagnostics n = row_count;
     if n <> 0 then raise exception 'FAIL: anon updated % rows', n; end if;
   exception when insufficient_privilege then null;
@@ -38,7 +40,7 @@ begin
   select count(*) into n from public.terms;
   if n = 0 then raise exception 'FAIL: anon cannot read terms'; end if;
   begin
-    perform public.review_translation((select min(id) from t_ids), 'approve');
+    perform public.review_translation(current_setting('test.id1')::bigint, 'approve');
     raise exception 'FAIL: anon could call review_translation';
   exception when insufficient_privilege then null;
   end;
@@ -56,7 +58,7 @@ begin
   select count(*) into n from public.translations;
   if n <> 0 then raise exception 'FAIL: pending user sees drafts'; end if;
   begin
-    perform public.review_translation((select min(id) from t_ids), 'approve');
+    perform public.review_translation(current_setting('test.id1')::bigint, 'approve');
     raise exception 'FAIL: pending user could review';
   exception when raise_exception then
     if sqlerrm like 'FAIL%' then raise; end if;
@@ -70,7 +72,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 do $$
 declare n int; v_id bigint; r public.translations;
 begin
-  select min(id) into v_id from t_ids;
+  v_id := current_setting('test.id1')::bigint;
   select count(*) into n from public.translations;
   if n = 0 then raise exception 'FAIL: validator sees no translations'; end if;
   begin
@@ -82,10 +84,10 @@ begin
 
   r := public.review_translation(v_id, 'approve');
   if r.status <> 'verified' or r.reviewer_name <> 'בודקת' then raise exception 'FAIL: approve did not apply'; end if;
-  r := public.review_translation((select max(id) from t_ids), 'correct', 'טקסט מתוקן', 'הקשר מתוקן');
+  r := public.review_translation(current_setting('test.id2')::bigint, 'correct', 'טקסט מתוקן', 'הקשר מתוקן');
   if r.status <> 'corrected' or r.text <> 'טקסט מתוקן' then raise exception 'FAIL: correct did not apply'; end if;
 
-  select count(*) into n from public.translation_reviews where translation_id in (select id from t_ids);
+  select count(*) into n from public.translation_reviews where translation_id in (current_setting('test.id1')::bigint, current_setting('test.id2')::bigint);
   if n <> 2 then raise exception 'FAIL: expected 2 review rows, got %', n; end if;
   select count(*) into n from public.public_translations where id = v_id;
   if n <> 1 then raise exception 'FAIL: verified row not in public view'; end if;
