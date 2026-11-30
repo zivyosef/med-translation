@@ -17,8 +17,8 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
 1. **Search & term card**
    - Language selector (ti / am), persisted in `localStorage`. First run forces a choice.
    - Bidirectional search: query matches `terms.he`, `terms.aliases`, `terms.en`, and `translations.text` for the selected language. English is case-insensitive and also matches abbreviations (ER, ICU, IV). Normalize: strip niqqud, geresh/gershayim variants (״ ″ " '), whitespace; Ge'ez matched as-is (NFC).
-   - Readers only ever receive `status in ('verified','corrected')` rows, enforced server-side via the `public_translations` view (not a client filter).
-   - Results list → term card: he, English (always shown, `dir="ltr" lang="en"`), translation (Ge'ez, `dir="ltr"`, `lang` set) with copy, clinical context (target language + Hebrew, each with copy), plain explanation, how staff/patients say it, interpreter & cultural notes, validator + date.
+   - Until the validation round is done (owner decision 2026-11-30), interpreters read `reader_translations`: verified/corrected rows **and AI drafts**, without drafter notes. A draft is always shown with a yellow warning "תרגום AI שעוד לא אומת על ידי מתורגמן" (icon + text), and marked in the results list. `public_translations` stays verified-only and is what patient mode will use.
+   - Results list → term card: he, English (always shown, `dir="ltr" lang="en"`), translation (Ge'ez, `dir="ltr"`, `lang` set) with copy, clinical context (target language + Hebrew, each with copy), plain explanation, interpreter & cultural notes, validator + date. (`staff_says` / `patient_says` stay in the DB but are not shown on the card: owner decision 2026-11-30.)
    - Empty result: "המונח עוד לא במאגר" + (later) "suggest a term".
 2. **Validator mode**
    - Supabase Auth (magic link, email only). Role stored in `profiles.role` (`validator` | `admin`).
@@ -27,7 +27,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
 3. **Check-understanding & numbers**
    - Terms with `check_understanding=true` (doses, dates, test prep, discharge instructions, side effects) show a "לוודא הבנה" badge (icon + text) on the card.
    - A "מספרים ותאריכים" help card (from `data/numbers_he.json`, based on the course style sheet): correct Hebrew forms for counts by gender, dates, ordinals, fractions, temperatures. One tap from the search screen.
-4. **Phone-call mode** (most ti/am work is via the national phone interpreting line)
+4. **Phone-call mode** (most ti/am work is via the national phone interpreting line). **Toggle and bottom thumb-zone layout removed for now (owner decision 2026-11-30).** Still active: silent UI, live results, last 10 terms, screen wake lock on the term card.
    - One-handed: search field and primary actions in the bottom thumb zone; no action needs two hands or a long press.
    - Silent by default: no autoplay, no UI sounds, no vibration. Audio plays only on an explicit tap and stops when the app loses focus.
    - Fast: results update as you type (≤100 ms on the cached dataset), last 10 looked-up terms one tap away (stored locally only).
@@ -111,7 +111,7 @@ profiles(id uuid references auth.users, display_name, role ('validator'|'admin')
 - Mobile first at 375px; touch targets ≥ 44px; body text ≥ 16px (prevents iOS zoom on inputs).
 - WCAG 2.2 AA: contrast, visible focus, labels on all inputs, status not conveyed by color alone (badge text + icon).
 - Every data view has loading, empty and error states with Hebrew copy.
-- **Readers (interpreters, later patients) see only verified/corrected translations.** Drafts are visible only in validator mode, labeled "טיוטה – לא אומת". A term with no verified translation in the selected language shows "אין עדיין תרגום מאומת. כדאי לבקש הבהרה מהצוות או מהמטופל" and never the draft.
+- **Interpreters see verified translations, and AI drafts only with the yellow warning** (see MVP 1). Patients (later) see verified only. Drafter notes and confidence details stay in validator mode.
 
 ## Working agreement
 - Before coding a feature: list files to add/change and the plan; ask instead of guessing on product questions.
