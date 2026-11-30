@@ -8,16 +8,23 @@ interface Props {
   topicName: string;
   lang: Lang;
   translation?: PublicTranslation;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
 // כרטיס מונח: התרגום המאומת למעלה, ההקשר הקליני מיד אחריו, ואז הרקע למתורגמן
-export function TermCard({ term, topicName, lang, translation }: Props) {
+export function TermCard({ term, topicName, lang, translation, isFavorite, onToggleFavorite }: Props) {
   const native = he.langs[lang].native;
   return (
     <article className="stack">
       <div className="term-head">
         <span className="topic-name">{topicName}</span>
-        <h1 className="term-he">{term.he}</h1>
+        <div className="term-title-row">
+          <h1 className="term-he">{term.he}</h1>
+          <button type="button" className="fav" aria-pressed={isFavorite} aria-label={isFavorite ? he.favRemove : he.favAdd} onClick={onToggleFavorite}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>
+          </button>
+        </div>
         {term.en && <span lang="en" dir="ltr" className="term-en">{term.en}</span>}
       </div>
 
