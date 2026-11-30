@@ -43,7 +43,7 @@ export function useGlossary(): { data: Glossary | null; error: boolean } {
     Promise.all([
       db.from("topics").select("*").order("sort"),
       db.from("terms").select("*").order("id"),
-      db.from("public_translations").select("*"),
+      db.from("reader_translations").select("*"),
     ]).then(([tp, tm, tr]) => {
       if (!alive) return;
       if (tp.error || tm.error || tr.error) { setError(true); setData(fromLocal()); return; }

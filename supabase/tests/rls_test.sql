@@ -46,6 +46,13 @@ begin
   end;
   select count(*) into n from public.public_translations where status = 'draft';
   if n <> 0 then raise exception 'FAIL: public view leaks drafts'; end if;
+  -- reader_translations מציגה טיוטות בכוונה (עם אזהרה באפליקציה), אבל בלי הערות המנסח
+  select count(*) into n from public.reader_translations where status = 'draft';
+  if n = 0 then raise exception 'FAIL: readers do not get AI drafts'; end if;
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'reader_translations' and column_name = 'drafter_note_he') then
+    raise exception 'FAIL: reader view exposes drafter notes';
+  end if;
 end $$;
 reset role;
 
