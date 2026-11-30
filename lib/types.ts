@@ -25,7 +25,7 @@ export interface Term {
   cultural_note: string;
 }
 
-// מה שקורא רגיל רואה: רק תרגום מאומת (מהתצוגה public_translations)
+// מה שמתורגמן רואה (מהתצוגה reader_translations): מאומת, או טיוטת AI עם אזהרה
 export interface PublicTranslation {
   id: number;
   term_id: number;
@@ -36,14 +36,13 @@ export interface PublicTranslation {
   translit_he: string;
   audio_path: string | null;
   cultural_note: string;
-  status: Exclude<Status, "draft">;
+  status: Status;
+  confidence: "low" | "medium" | "high";
   reviewer_name: string | null;
   reviewed_at: string | null;
 }
 
 // מה שמתקף רואה: כולל טיוטות והערות המנסח
-export interface Translation extends Omit<PublicTranslation, "status"> {
-  status: Status;
-  confidence: "low" | "medium" | "high";
+export interface Translation extends PublicTranslation {
   drafter_note_he: string;
 }

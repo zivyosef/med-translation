@@ -8,6 +8,8 @@ import { useGlossary } from "@/lib/useGlossary";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
 import { TermCard } from "@/components/TermCard";
 import { NumbersCard } from "@/components/NumbersCard";
+import { Welcome } from "@/components/Welcome";
+import { supabase } from "@/lib/supabase";
 
 // ניווט פשוט לפי ה-hash בכתובת, כך שכפתור "חזרה" של הטלפון עובד
 type View = { kind: "search" } | { kind: "term"; id: number } | { kind: "topics" } | { kind: "topic"; id: number };
@@ -24,30 +26,36 @@ export default function Home() {
   const { data, error } = useGlossary();
   const [lang, setLang] = useState<Lang | null>(null);
   const [ready, setReady] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<View>({ kind: "search" });
   const [recent, setRecent] = useState<number[]>([]);
-  const [phone, setPhone] = useState(false);
+  const [favs, setFavs] = useState<number[]>([]);
+  const [role, setRole] = useState<string | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
 
   // טעינת הבחירות שנשמרו בטלפון
   useEffect(() => {
     setLang(load<Lang | null>("lang", null));
     setRecent(load<number[]>("recent", []));
-    setPhone(load<boolean>("phone", false));
+    setFavs(load<number[]>("favs", []));
     setView(readHash());
-    setReady(true);
+    // מתורגמן שחזר מהקישור במייל: מדלגים ישר לבחירת שפה
+    const db = supabase();
+    if (db) {
+      db.auth.getSession()
+        .then(({ data: s }) => setSignedIn(Boolean(s.session)))
+        .catch((err: unknown) => console.warn("session check failed", err))
+        .finally(() => setReady(true));
+    } else {
+      setReady(true);
+    }
     const onHash = () => setView(readHash());
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   function chooseLang(l: Lang) { setLang(l); save("lang", l); }
-
-  // מצב שיחה: החיפוש עובר למטה, לאזור האגודל, לעבודה ביד אחת
-  function togglePhone() {
-    setPhone((p) => { save("phone", !p); return !p; });
-  }
 
   // המסך לא נכבה כל עוד כרטיס מונח פתוח (Wake Lock). בדפדפן שלא תומך, פשוט לא קורה כלום
   const cardOpen = view.kind === "term";
@@ -91,6 +99,27 @@ export default function Home() {
       .map((r) => r.t);
   }, [data, query, trByTerm]);
 
+  // התפקיד נקבע בשרת: מתקף רואה כמה טיוטות מחכות לו
+  useEffect(() => {
+    const db = supabase();
+    if (!db || !signedIn) { setRole(null); return; }
+    db.rpc("my_role").then(({ data: r, error: err }) => {
+      if (err) { console.warn("role check failed", err); return; }
+      setRole(typeof r === "string" ? r : null);
+    });
+  }, [signedIn]);
+
+  // מועדפים: נשמרים רק בטלפון
+  function toggleFav(id: number) {
+    const next = favs.includes(id) ? favs.filter((f) => f !== id) : [id, ...favs];
+    setFavs(next); save("favs", next);
+  }
+
+  async function signOut() {
+    await supabase()?.auth.signOut().catch((err: unknown) => console.warn("sign out failed", err));
+    setSignedIn(false);
+  }
+
   function openTerm(id: number) {
     const next = [id, ...recent.filter((r) => r !== id)].slice(0, 10);
     setRecent(next); save("recent", next);
@@ -99,18 +128,8 @@ export default function Home() {
 
   if (!ready) return null;
 
-  // מסך ראשון: בחירת שפה לפני הכול
-  if (!lang) {
-    return (
-      <div className="shell">
-        <div className="top welcome">
-          <h1 className="app-name">{he.appName}</h1>
-          <p>{he.chooseLang}</p>
-          <LangButtons lang={null} onChange={chooseLang} />
-        </div>
-      </div>
-    );
-  }
+  // מסך פתיחה: מתורגמן או אורח, ואז בחירת שפה
+  if (!lang) return <Welcome signedIn={signedIn} onDone={chooseLang} />;
 
   const row = (t: Term) => {
     const tr = trByTerm.get(t.id);
@@ -119,6 +138,7 @@ export default function Home() {
         <button type="button" className="row" onClick={() => openTerm(t.id)}>
           <span className="row-he">{t.he}</span>
           {tr ? <span lang={lang} dir="ltr" className="row-tr">{tr.text}</span> : null}
+          {tr?.status === "draft" && <span className="row-draft">{he.notVerifiedShort}</span>}
           {t.en && <span lang="en" dir="ltr" className="row-sub">{t.en}</span>}
         </button>
       </li>
@@ -129,7 +149,9 @@ export default function Home() {
   if (!data) body = <p className="empty">{he.loading}</p>;
   else if (view.kind === "term") {
     const t = data.terms.find((x) => x.id === view.id);
-    body = t ? <TermCard term={t} topicName={topicName(t.topic_id)} lang={lang} translation={trByTerm.get(t.id)} /> : <p className="empty">{he.noResults}</p>;
+    body = t
+      ? <TermCard term={t} topicName={topicName(t.topic_id)} lang={lang} translation={trByTerm.get(t.id)} isFavorite={favs.includes(t.id)} onToggleFavorite={() => toggleFav(t.id)} />
+      : <p className="empty">{he.noResults}</p>;
   } else if (view.kind === "topics") {
     body = (
       <>
@@ -155,23 +177,63 @@ export default function Home() {
   } else if (query.trim()) {
     body = results.length ? <ul className="list">{results.map(row)}</ul> : <p className="empty">{he.noResults}</p>;
   } else {
-    const rec = recent.map((id) => data.terms.find((t) => t.id === id)).filter((t): t is Term => Boolean(t));
-    body = (
+    const pick = (ids: number[]) => ids.map((id) => data.terms.find((t) => t.id === id)).filter((t): t is Term => Boolean(t));
+    const topicCards = (
       <>
-        {rec.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{rec.map(row)}</ul></>)}
-        <NumbersCard />
+        <h2 className="section-title">{he.nav.topics}</h2>
+        <ul className="topic-grid">
+          {data.topics.map((tp, i) => (
+            <li key={tp.id}>
+              <a className={`topic-card tone-${i % 3}`} href={`#topic=${tp.id}`}>
+                <span className="topic-card-name">{tp.name_he}</span>
+                <span className="topic-card-count">{he.termsCount(data.terms.filter((t) => t.topic_id === tp.id).length)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </>
     );
+    if (signedIn) {
+      // מסך אישי למתורגמן מחובר
+      const drafts = data.translations.filter((t) => t.lang === lang && t.status === "draft").length;
+      body = (
+        <>
+          <div className="hello-row">
+            <span className="hello">{he.hello}</span>
+            <button type="button" className="phone-toggle" onClick={signOut}>{he.signOut}</button>
+          </div>
+          {(role === "validator" || role === "admin") && (
+            <section className="card validate-card">
+              <h2 className="section-title">{he.myValidation}</h2>
+              <p className="validate-count">{he.pendingCount(drafts, he.langs[lang].he)}</p>
+              <Link href="/validate" className="btn primary">{he.goValidate}</Link>
+            </section>
+          )}
+          {role === "pending" && <p className="notice">{he.accountPending}</p>}
+          <h2 className="section-title">{he.favorites}</h2>
+          {favs.length ? <ul className="list">{pick(favs).map(row)}</ul> : <p className="empty">{he.noFavorites}</p>}
+          {recent.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{pick(recent).map(row)}</ul></>)}
+          {topicCards}
+          <NumbersCard />
+        </>
+      );
+    } else {
+      // מסך ראשי לאורחים: חיפוש למעלה, נושאים מתחת
+      body = (
+        <>
+          {topicCards}
+          {recent.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{pick(recent).slice(0, 5).map(row)}</ul></>)}
+          <NumbersCard />
+        </>
+      );
+    }
   }
 
   return (
-    <div className={`shell${phone ? " phone" : ""}`}>
+    <div className="shell">
       <header className="top">
-        <div className="top-row">
-          <span className="app-name">{he.appName}</span>
-          <button type="button" className="phone-toggle" aria-pressed={phone} onClick={togglePhone}>{he.phoneMode}</button>
-        </div>
-        {!phone && <LangButtons lang={lang} onChange={chooseLang} />}
+        <span className="app-name">{he.appName}</span>
+        <LangButtons lang={lang} onChange={chooseLang} />
         <label className="search">
           <span className="search-label">{he.searchLabel(he.langs[lang].native)}</span>
           <span className="search-box">
