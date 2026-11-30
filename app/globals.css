@@ -107,11 +107,6 @@ main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px;
 .btn.ghost { background: transparent; border: 2px solid var(--ground); color: var(--ground); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 
-/* טבלת מספרים */
-.numbers { width: 100%; border-collapse: collapse; font-size: 16px; }
-.numbers th, .numbers td { text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.numbers .wrong { color: var(--draft-fg); text-decoration: line-through; }
-.numbers .right { color: var(--ok-fg); font-weight: 700; }
 
 .notice { background: var(--header); border-radius: 12px; padding: 10px 12px; font-size: 16px; }
 

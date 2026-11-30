@@ -26,7 +26,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
 
 3. **Check-understanding & numbers**
    - Terms with `check_understanding=true` (doses, dates, test prep, discharge instructions, side effects) show a "לוודא הבנה" badge (icon + text) on the card.
-   - A "מספרים ותאריכים" help card (from `data/numbers_he.json`, based on the course style sheet): correct Hebrew forms for counts by gender, dates, ordinals, fractions, temperatures. One tap from the search screen.
+   - ~~A "מספרים ותאריכים" help card (from `data/numbers_he.json`, based on the course style sheet): correct Hebrew forms for counts by gender, dates, ordinals, fractions, temperatures. One tap from the search screen. Removed from the app (owner decision 2026-11-30); `data/numbers_he.json` kept for later.~~
 4. **Phone-call mode** (most ti/am work is via the national phone interpreting line). **Toggle and bottom thumb-zone layout removed for now (owner decision 2026-11-30).** Still active: silent UI, live results, last 10 terms, screen wake lock on the term card.
    - One-handed: search field and primary actions in the bottom thumb zone; no action needs two hands or a long press.
    - Silent by default: no autoplay, no UI sounds, no vibration. Audio plays only on an explicit tap and stops when the app loses focus.
