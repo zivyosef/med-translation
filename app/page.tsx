@@ -8,6 +8,8 @@ import { useGlossary } from "@/lib/useGlossary";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
 import { TermCard } from "@/components/TermCard";
 import { NumbersCard } from "@/components/NumbersCard";
+import { Welcome } from "@/components/Welcome";
+import { supabase } from "@/lib/supabase";
 
 // ניווט פשוט לפי ה-hash בכתובת, כך שכפתור "חזרה" של הטלפון עובד
 type View = { kind: "search" } | { kind: "term"; id: number } | { kind: "topics" } | { kind: "topic"; id: number };
@@ -24,30 +26,33 @@ export default function Home() {
   const { data, error } = useGlossary();
   const [lang, setLang] = useState<Lang | null>(null);
   const [ready, setReady] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<View>({ kind: "search" });
   const [recent, setRecent] = useState<number[]>([]);
-  const [phone, setPhone] = useState(false);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
 
   // טעינת הבחירות שנשמרו בטלפון
   useEffect(() => {
     setLang(load<Lang | null>("lang", null));
     setRecent(load<number[]>("recent", []));
-    setPhone(load<boolean>("phone", false));
     setView(readHash());
-    setReady(true);
+    // מתורגמן שחזר מהקישור במייל: מדלגים ישר לבחירת שפה
+    const db = supabase();
+    if (db) {
+      db.auth.getSession()
+        .then(({ data: s }) => setSignedIn(Boolean(s.session)))
+        .catch((err: unknown) => console.warn("session check failed", err))
+        .finally(() => setReady(true));
+    } else {
+      setReady(true);
+    }
     const onHash = () => setView(readHash());
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   function chooseLang(l: Lang) { setLang(l); save("lang", l); }
-
-  // מצב שיחה: החיפוש עובר למטה, לאזור האגודל, לעבודה ביד אחת
-  function togglePhone() {
-    setPhone((p) => { save("phone", !p); return !p; });
-  }
 
   // המסך לא נכבה כל עוד כרטיס מונח פתוח (Wake Lock). בדפדפן שלא תומך, פשוט לא קורה כלום
   const cardOpen = view.kind === "term";
@@ -99,18 +104,8 @@ export default function Home() {
 
   if (!ready) return null;
 
-  // מסך ראשון: בחירת שפה לפני הכול
-  if (!lang) {
-    return (
-      <div className="shell">
-        <div className="top welcome">
-          <h1 className="app-name">{he.appName}</h1>
-          <p>{he.chooseLang}</p>
-          <LangButtons lang={null} onChange={chooseLang} />
-        </div>
-      </div>
-    );
-  }
+  // מסך פתיחה: מתורגמן או אורח, ואז בחירת שפה
+  if (!lang) return <Welcome signedIn={signedIn} onDone={chooseLang} />;
 
   const row = (t: Term) => {
     const tr = trByTerm.get(t.id);
@@ -119,6 +114,7 @@ export default function Home() {
         <button type="button" className="row" onClick={() => openTerm(t.id)}>
           <span className="row-he">{t.he}</span>
           {tr ? <span lang={lang} dir="ltr" className="row-tr">{tr.text}</span> : null}
+          {tr?.status === "draft" && <span className="row-draft">{he.notVerifiedShort}</span>}
           {t.en && <span lang="en" dir="ltr" className="row-sub">{t.en}</span>}
         </button>
       </li>
@@ -165,13 +161,10 @@ export default function Home() {
   }
 
   return (
-    <div className={`shell${phone ? " phone" : ""}`}>
+    <div className="shell">
       <header className="top">
-        <div className="top-row">
-          <span className="app-name">{he.appName}</span>
-          <button type="button" className="phone-toggle" aria-pressed={phone} onClick={togglePhone}>{he.phoneMode}</button>
-        </div>
-        {!phone && <LangButtons lang={lang} onChange={chooseLang} />}
+        <span className="app-name">{he.appName}</span>
+        <LangButtons lang={lang} onChange={chooseLang} />
         <label className="search">
           <span className="search-label">{he.searchLabel(he.langs[lang].native)}</span>
           <span className="search-box">

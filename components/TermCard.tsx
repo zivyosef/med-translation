@@ -31,7 +31,7 @@ export function TermCard({ term, topicName, lang, translation }: Props) {
       <section className="card" aria-label={native}>
         <div className="card-top">
           <span lang={lang} className="card-lang">{native}</span>
-          {translation && <StatusBadge status={translation.status} />}
+          {translation && translation.status !== "draft" && <StatusBadge status={translation.status} />}
         </div>
         {translation ? (
           <>
@@ -40,7 +40,13 @@ export function TermCard({ term, topicName, lang, translation }: Props) {
               <CopyButton text={translation.text} label={`${he.copy} ${he.langs[lang].he}`} />
             </div>
             {translation.translit_he && <span className="row-sub">{translation.translit_he}</span>}
-            {translation.reviewer_name && (
+            {translation.status === "draft" && (
+              <p className="warn" role="note">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true" className="no-shrink"><path d="M12 3l10 18H2z" /><path d="M12 10v5" /><path d="M12 18v.5" /></svg>
+                {he.aiWarning}
+              </p>
+            )}
+            {translation.status !== "draft" && translation.reviewer_name && (
               <span className="meta">{he.by} {translation.reviewer_name}{translation.reviewed_at ? `, ${new Date(translation.reviewed_at).toLocaleDateString("he-IL")}` : ""}</span>
             )}
           </>
@@ -64,13 +70,6 @@ export function TermCard({ term, topicName, lang, translation }: Props) {
 
       <section className="card">
         <div className="block"><h2>{he.explain}</h2><p>{term.explain_he}</p></div>
-        {term.staff_says.length > 0 && (
-          <div className="block"><h2>{he.staffSays}</h2><ul>{term.staff_says.map((s) => <li key={s}>{s}</li>)}</ul></div>
-        )}
-        {term.patient_says.length > 0 && (
-          <div className="block"><h2>{he.patientSays}</h2><ul>{term.patient_says.map((s) => <li key={s}>{s}</li>)}</ul></div>
-        )}
-        {term.interpreter_note && <div className="block"><h2>{he.interpreterNote}</h2><p>{term.interpreter_note}</p></div>}
         {(term.cultural_note || translation?.cultural_note) && (
           <div className="block">
             <h2>{he.culturalNote}</h2>
