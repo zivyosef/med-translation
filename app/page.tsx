@@ -7,7 +7,6 @@ import { load, save } from "@/lib/storage";
 import { useGlossary } from "@/lib/useGlossary";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
 import { TermCard } from "@/components/TermCard";
-import { NumbersCard } from "@/components/NumbersCard";
 import { Welcome } from "@/components/Welcome";
 import { supabase } from "@/lib/supabase";
 
@@ -164,7 +163,6 @@ export default function Home() {
             </a></li>
           ))}
         </ul>
-        <NumbersCard />
       </>
     );
   } else if (view.kind === "topic") {
@@ -214,7 +212,6 @@ export default function Home() {
           {favs.length ? <ul className="list">{pick(favs).map(row)}</ul> : <p className="empty">{he.noFavorites}</p>}
           {recent.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{pick(recent).map(row)}</ul></>)}
           {topicCards}
-          <NumbersCard />
         </>
       );
     } else {
@@ -223,7 +220,6 @@ export default function Home() {
         <>
           {topicCards}
           {recent.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{pick(recent).slice(0, 5).map(row)}</ul></>)}
-          <NumbersCard />
         </>
       );
     }
