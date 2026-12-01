@@ -8,6 +8,7 @@
    - `supabase/migrations/0001_init.sql` (מבנה והרשאות)
    - `supabase/migrations/0002_grants.sql` (הרשאות גישה מפורשות לטבלאות)
    - `supabase/migrations/0003_reader_drafts.sql` (מתורגמנים רואים גם טיוטות AI, עם אזהרה)
+   - `supabase/migrations/0004_review_translit.sql` (שמירת הגייה בעברית במסך התיקון)
    - `supabase/seed.sql` (50 מונחים ו-100 טיוטות, כולן בסטטוס טיוטה)
    - `supabase/tests/rls_test.sql` (בדיקת הרשאות. צריך לראות `RLS OK`. לא שומר כלום)
 2. **מפתחות**: ב-Supabase, Project Settings > API. להעתיק את ה-URL ואת ה-anon key לקובץ `.env.local` (לפי `.env.example`). לא להשתמש ב-service_role.
