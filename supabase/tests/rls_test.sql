@@ -91,8 +91,8 @@ begin
 
   r := public.review_translation(v_id, 'approve');
   if r.status <> 'verified' or r.reviewer_name <> 'בודקת' then raise exception 'FAIL: approve did not apply'; end if;
-  r := public.review_translation(current_setting('test.id2')::bigint, 'correct', 'טקסט מתוקן', 'הקשר מתוקן');
-  if r.status <> 'corrected' or r.text <> 'טקסט מתוקן' then raise exception 'FAIL: correct did not apply'; end if;
+  r := public.review_translation(current_setting('test.id2')::bigint, 'correct', 'טקסט מתוקן', 'הקשר מתוקן', null, 'הגייה');
+  if r.status <> 'corrected' or r.text <> 'טקסט מתוקן' or r.translit_he <> 'הגייה' then raise exception 'FAIL: correct did not apply'; end if;
 
   select count(*) into n from public.translation_reviews where translation_id in (current_setting('test.id1')::bigint, current_setting('test.id2')::bigint);
   if n <> 2 then raise exception 'FAIL: expected 2 review rows, got %', n; end if;
