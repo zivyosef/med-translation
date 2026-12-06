@@ -107,5 +107,65 @@ begin
 end $$;
 reset role;
 
+-- 4. הקלטות: רק מתקף מעלה קובץ ומקשר אותו, והקישור נרשם ביומן
+set local role anon;
+select set_config('request.jwt.claims', '', true);
+do $$
+begin
+  begin
+    perform public.set_translation_audio(current_setting('test.id1')::bigint, null);
+    raise exception 'FAIL: anon could call set_translation_audio';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into storage.objects (bucket_id, name) values ('audio', 'ti/1-1.webm');
+    raise exception 'FAIL: anon uploaded audio';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b2"}', true);
+do $$
+begin
+  begin
+    insert into storage.objects (bucket_id, name) values ('audio', 'ti/1-1.webm');
+    raise exception 'FAIL: pending user uploaded audio';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1"}', true);
+do $$
+declare n int; v_id bigint; v_path text; r public.translations;
+begin
+  v_id := current_setting('test.id1')::bigint;
+  select lang || '/' || term_id || '-1700000000000.webm' into v_path from public.translations where id = v_id;
+  begin
+    insert into storage.objects (bucket_id, name) values ('audio', 'other/evil.webm');
+    raise exception 'FAIL: validator uploaded outside ti/am';
+  exception when insufficient_privilege then null;
+  end;
+  insert into storage.objects (bucket_id, name) values ('audio', v_path);
+  begin
+    perform public.set_translation_audio(v_id, 'ti/999999-1.webm');
+    raise exception 'FAIL: audio path of another term was accepted';
+  exception when raise_exception then
+    if sqlerrm like 'FAIL%' then raise; end if;
+  end;
+  r := public.set_translation_audio(v_id, v_path);
+  if r.audio_path is distinct from v_path then raise exception 'FAIL: audio path not saved'; end if;
+  select count(*) into n from public.translation_reviews where translation_id = v_id and action = 'audio';
+  if n <> 1 then raise exception 'FAIL: audio not logged'; end if;
+  select count(*) into n from public.reader_translations where id = v_id and audio_path = v_path;
+  if n <> 1 then raise exception 'FAIL: readers do not see the audio'; end if;
+  r := public.set_translation_audio(v_id, null);
+  if r.audio_path is not null then raise exception 'FAIL: audio not removed'; end if;
+end $$;
+reset role;
+
 select 'RLS OK' as result;
 rollback;
