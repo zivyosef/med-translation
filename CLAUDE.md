@@ -82,7 +82,7 @@ profiles(id uuid references auth.users, display_name, role ('validator'|'admin')
 - `translations` `update`: no direct update policy at all. The only write path is the RPC `review_translation` (`security definer`, checks `is_validator()` first), which changes the status and inserts the review row in one transaction, so the audit log can't be skipped. (`security invoker` would need a direct update/insert policy for validators, which would let a client bypass the log.)
 - `translation_reviews`: insert via the RPC only; select for validators/admin.
 - `terms` insert/update/delete: `admin` only.
-- Storage bucket `audio`: public read, write for validators only, path `{lang}/{term_id}.webm`.
+- Storage bucket `audio`: public read, write/delete for validators only, path `{lang}/{term_id}-{epoch_ms}.webm` (or `.m4a` from iOS Safari). A new name per recording so a re-recording is never served from cache; the old file is deleted after the new one is linked. Linking goes only through the RPC `set_translation_audio` (security definer, writes a `translation_reviews` row with action `audio`, does not change status). Max 10 s, term only (owner decision 2026-12-06).
 - Browser uses `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` only. `service_role` is used only in local seed scripts, never in the app or CI logs.
 - PII: validators' email + display name only. No patient information anywhere, including free-text notes (validators are told so in the UI).
 

@@ -1,6 +1,8 @@
 import { he } from "@/lib/i18n/he";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
+import { audioUrl } from "@/lib/audio";
 import { CopyButton } from "./CopyButton";
+import { PlayButton } from "./PlayButton";
 import { StatusBadge } from "./StatusBadge";
 
 interface Props {
@@ -15,6 +17,7 @@ interface Props {
 // כרטיס מונח: התרגום המאומת למעלה, ההקשר הקליני מיד אחריו, ואז הרקע למתורגמן
 export function TermCard({ term, topicName, lang, translation, isFavorite, onToggleFavorite }: Props) {
   const native = he.langs[lang].native;
+  const audio = translation?.audio_path ? audioUrl(translation.audio_path) : null;
   return (
     <article className="stack">
       <div className="term-head">
@@ -46,7 +49,12 @@ export function TermCard({ term, topicName, lang, translation, isFavorite, onTog
               <span lang={lang} dir="ltr" className="tr-main">{translation.text}</span>
               <CopyButton text={translation.text} label={`${he.copy} ${he.langs[lang].he}`} />
             </div>
-            {translation.translit_he && <span className="row-sub">{translation.translit_he}</span>}
+            {(translation.translit_he || audio) && (
+              <div className="pron-line">
+                {audio && <PlayButton src={audio} label={`${he.audio.pronunciation} ${he.langs[lang].he}`} />}
+                {translation.translit_he && <span className="row-sub">{translation.translit_he}</span>}
+              </div>
+            )}
             {translation.status === "draft" && (
               <p className="warn" role="note">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true" className="no-shrink"><path d="M12 3l10 18H2z" /><path d="M12 10v5" /><path d="M12 18v.5" /></svg>

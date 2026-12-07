@@ -8,6 +8,7 @@ import { he } from "@/lib/i18n/he";
 import { supabase, isConfigured } from "@/lib/supabase";
 import { load, save } from "@/lib/storage";
 import type { Lang, Status, Term, Topic, Translation } from "@/lib/types";
+import { AudioRecorder } from "@/components/AudioRecorder";
 import styles from "./validate.module.css";
 
 const t = he.v;
@@ -118,7 +119,7 @@ export default function ValidatePage() {
     const row = rows.find((r) => r.id === mode.id);
     const term = row && termById.get(row.term_id);
     content = row && term
-      ? <EditForm row={row} term={term} onCancel={() => setMode(mode.back)} onSaved={() => afterSave(mode.back)} />
+      ? <EditForm row={row} term={term} onCancel={() => setMode(mode.back)} onSaved={() => afterSave(mode.back)} onAudioChanged={reload} />
       : <p className="empty">{he.loading}</p>;
   } else if (mode.kind === "queue") {
     const row = rows.find((r) => r.id === mode.ids[mode.pos]);
@@ -302,7 +303,9 @@ function QueueItem({ row, term, topicName, pos, total, onApproved, onCorrect, on
 }
 
 // מסך C: תיקון התרגום, ההקשר, ההגייה והערה תרבותית
-function EditForm({ row, term, onCancel, onSaved }: { row: Translation; term: Term; onCancel: () => void; onSaved: () => Promise<void> }) {
+function EditForm({ row, term, onCancel, onSaved, onAudioChanged }: {
+  row: Translation; term: Term; onCancel: () => void; onSaved: () => Promise<void>; onAudioChanged: () => Promise<void>;
+}) {
   const [text, setText] = useState(row.text);
   const [ctx, setCtx] = useState(row.clinical_context);
   const [translit, setTranslit] = useState(row.translit_he);
@@ -341,6 +344,7 @@ function EditForm({ row, term, onCancel, onSaved }: { row: Translation; term: Te
       <label className="field"><span>{t.translit}</span>
         <input value={translit} onChange={(e) => setTranslit(e.target.value)} />
       </label>
+      <AudioRecorder row={row} onChanged={onAudioChanged} />
       <label className="field"><span>{t.cultural}</span>
         <textarea value={cultural} onChange={(e) => setCultural(e.target.value)} aria-describedby={`np-${row.id}`} />
         <small id={`np-${row.id}`} className="meta">{t.noPatientInfo}</small>

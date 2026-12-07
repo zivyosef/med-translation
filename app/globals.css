@@ -145,3 +145,16 @@ main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px;
 .filters { display: flex; gap: 8px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* הקלטת הגייה */
+.pron-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.play-wrap { display: inline-flex; flex-direction: column; gap: 4px; }
+.btn.play { min-height: 48px; }
+.recorder { gap: 10px; }
+.rec-title { margin: 0; font-size: 18px; }
+.rec-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rec-live { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--draft-fg); animation: rec-blink 1s steps(2) infinite; }
+.btn.rec-btn { min-height: 56px; }
+@keyframes rec-blink { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
