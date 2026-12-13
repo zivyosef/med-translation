@@ -2,12 +2,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { he } from "@/lib/i18n/he";
-import { score } from "@/lib/normalize";
+import { searchTerms } from "@/lib/search";
+import { audioUrl } from "@/lib/audio";
 import { load, save } from "@/lib/storage";
 import { useGlossary } from "@/lib/useGlossary";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
 import { TermCard } from "@/components/TermCard";
 import { Welcome } from "@/components/Welcome";
+import { BottomNav } from "@/components/BottomNav";
+import { CopyButton } from "@/components/CopyButton";
+import { PlayButton } from "@/components/PlayButton";
 import { supabase } from "@/lib/supabase";
 
 // ניווט פשוט לפי ה-hash בכתובת, כך שכפתור "חזרה" של הטלפון עובד
@@ -32,6 +36,7 @@ export default function Home() {
   const [favs, setFavs] = useState<number[]>([]);
   const [role, setRole] = useState<string | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   // טעינת הבחירות שנשמרו בטלפון
   useEffect(() => {
@@ -55,6 +60,12 @@ export default function Home() {
   }, []);
 
   function chooseLang(l: Lang) { setLang(l); save("lang", l); }
+
+  // מסך החיפוש נפתח עם הסמן בתיבה: מקלידים מיד, בלי לחיצה נוספת
+  const onSearchScreen = ready && Boolean(lang) && view.kind === "search";
+  useEffect(() => {
+    if (onSearchScreen) searchRef.current?.focus({ preventScroll: true });
+  }, [onSearchScreen]);
 
   // המסך לא נכבה כל עוד כרטיס מונח פתוח (Wake Lock). בדפדפן שלא תומך, פשוט לא קורה כלום
   const cardOpen = view.kind === "term";
@@ -84,19 +95,8 @@ export default function Home() {
 
   const topicName = (id: number) => data?.topics.find((t) => t.id === id)?.name_he ?? "";
 
-  // חיפוש דו-כיווני: עברית, אנגלית, ורק התרגומים המאומתים בשפה הנבחרת
-  const results = useMemo(() => {
-    if (!data || !query.trim()) return [];
-    return data.terms
-      .map((t) => {
-        const tr = trByTerm.get(t.id);
-        const s = Math.max(score(query, [t.he, ...t.aliases]) + 0.5, score(query, [t.en, ...t.en_aliases, tr?.text ?? ""]));
-        return { t, s: s > 0.5 ? s : 0 };
-      })
-      .filter((r) => r.s > 0)
-      .sort((a, b) => b.s - a.s || a.t.id - b.t.id)
-      .map((r) => r.t);
-  }, [data, query, trByTerm]);
+  // חיפוש דו-כיווני וסלחני (שגיאות כתיב, כתיב מלא/חסר, אותיות שימוש), תוך כדי הקלדה
+  const results = useMemo(() => (data ? searchTerms(query, data.terms, trByTerm) : []), [data, query, trByTerm]);
 
   // התפקיד נקבע בשרת: מתקף רואה כמה טיוטות מחכות לו
   useEffect(() => {
@@ -130,16 +130,29 @@ export default function Home() {
   // מסך פתיחה: מתורגמן או אורח, ואז בחירת שפה
   if (!lang) return <Welcome signedIn={signedIn} onDone={chooseLang} />;
 
+  // שורת תוצאה: התרגום, העתקה והשמעה כבר בשורה, כדי שלא צריך לפתוח את הכרטיס
   const row = (t: Term) => {
     const tr = trByTerm.get(t.id);
+    const audio = tr?.audio_path ? audioUrl(tr.audio_path) : null;
     return (
-      <li key={t.id}>
-        <button type="button" className="row" onClick={() => openTerm(t.id)}>
+      <li key={t.id} className="row quick">
+        <button type="button" className="row-main" onClick={() => openTerm(t.id)}>
           <span className="row-he">{t.he}</span>
           {tr ? <span lang={lang} dir="ltr" className="row-tr">{tr.text}</span> : null}
-          {tr?.status === "draft" && <span className="row-draft">{he.notVerifiedShort}</span>}
+          {tr?.status === "draft" && (
+            <span className="row-draft">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="no-shrink"><path d="M12 3l10 18H2z" /><path d="M12 10v5" /><path d="M12 18v.5" /></svg>
+              {he.notVerifiedShort}
+            </span>
+          )}
           {t.en && <span lang="en" dir="ltr" className="row-sub">{t.en}</span>}
         </button>
+        {tr && (
+          <span className="row-actions">
+            <CopyButton text={tr.text} label={`${he.copy} ${t.he} ${he.langs[lang].he}`} />
+            {audio && <PlayButton src={audio} label={`${he.audio.pronunciation} ${t.he}`} />}
+          </span>
+        )}
       </li>
     );
   };
@@ -215,11 +228,15 @@ export default function Home() {
         </>
       );
     } else {
-      // מסך ראשי לאורחים: חיפוש למעלה, נושאים מתחת
+      // מסך ראשי לצוות: החיפוש למעלה, ומתחתיו מה שחוזרים אליו (אחרונים), טפסים ונושאים
       body = (
         <>
-          {topicCards}
           {recent.length > 0 && (<><h2 className="section-title">{he.recent}</h2><ul className="list">{pick(recent).slice(0, 5).map(row)}</ul></>)}
+          <Link href="/forms" className="forms-teaser">
+            <span className="topic-card-name">{he.formsTeaser}</span>
+            <span className="topic-card-count">{he.formsTeaserSub}</span>
+          </Link>
+          {topicCards}
         </>
       );
     }
@@ -228,22 +245,30 @@ export default function Home() {
   return (
     <div className="shell">
       <header className="top">
-        <span className="app-name">{he.appName}</span>
-        <LangButtons lang={lang} onChange={chooseLang} />
+        <div className="top-row">
+          <span className="app-name">{he.appName}</span>
+          <LangButtons lang={lang} onChange={chooseLang} />
+        </div>
         <label className="search">
           <span className="search-label">{he.searchLabel(he.langs[lang].native)}</span>
           <span className="search-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
             <input
-              type="search" value={query} placeholder={he.searchPlaceholder} enterKeyHint="search" autoComplete="off"
+              ref={searchRef} type="search" value={query} placeholder={he.searchPlaceholder} enterKeyHint="search"
+              autoComplete="off" autoCorrect="off" spellCheck={false} aria-describedby="search-hint"
+              onKeyDown={(e) => {
+                // Enter פותח מיד את התוצאה הראשונה
+                if (e.key === "Enter" && results[0]) { e.preventDefault(); searchRef.current?.blur(); openTerm(results[0].id); }
+              }}
               onChange={(e) => {
                 setQuery(e.target.value);
                 // הקלדה תמיד מחזירה למסך התוצאות
                 if (view.kind !== "search") { history.replaceState(null, "", window.location.pathname); setView({ kind: "search" }); }
               }}
             />
-            {query && <button type="button" className="clear" aria-label={he.clearSearch} onClick={() => setQuery("")}>×</button>}
+            {query && <button type="button" className="clear" aria-label={he.clearSearch} onClick={() => { setQuery(""); searchRef.current?.focus(); }}>×</button>}
           </span>
+          <span id="search-hint" className="sr-only">{he.searchHint}. {he.openFirst}</span>
         </label>
       </header>
 
@@ -254,18 +279,14 @@ export default function Home() {
         {body}
       </main>
 
-      <nav className="nav" aria-label={he.navLabel}>
-        <a href="#" aria-current={view.kind === "search" || view.kind === "term" ? "page" : undefined}>{he.nav.search}</a>
-        <a href="#topics" aria-current={view.kind === "topics" || view.kind === "topic" ? "page" : undefined}>{he.nav.topics}</a>
-        <Link href="/validate">{he.nav.validate}</Link>
-      </nav>
+      <BottomNav active={view.kind === "topics" || view.kind === "topic" ? "topics" : "search"} onHome />
     </div>
   );
 }
 
 function LangButtons({ lang, onChange }: { lang: Lang | null; onChange: (l: Lang) => void }) {
   return (
-    <div className="langs" role="group" aria-label={he.langGroup}>
+    <div className="langs compact" role="group" aria-label={he.langGroup}>
       {(["ti", "am"] as const).map((l) => (
         <button key={l} type="button" className="lang-btn" aria-pressed={lang === l} onClick={() => onChange(l)}>
           <span lang={l} className="lang-native">{he.langs[l].native}</span>

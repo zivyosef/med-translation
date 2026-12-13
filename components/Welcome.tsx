@@ -1,12 +1,12 @@
 "use client";
-// מסך פתיחה: קודם מי נכנס (מתורגמן עם מייל, או אורח), ואז לאיזו שפה מתרגמים
+// מסך פתיחה: לחיצה אחת על השפה ונכנסים לחיפוש. מתורגמנים מתקפים נכנסים עם מייל דרך קישור קטן
 import { useState } from "react";
 import { he } from "@/lib/i18n/he";
 import { supabase } from "@/lib/supabase";
 import type { Lang } from "@/lib/types";
 import styles from "./Welcome.module.css";
 
-type Step = "who" | "login" | "lang";
+type Step = "login" | "lang";
 
 // אותיות עבריות ואותיות געז לסירוגין, לפס העליון
 const HE = "אבגדהוזחטיכלמנסעפצקרשת";
@@ -15,7 +15,7 @@ const LETTERS = Array.from({ length: 63 }, (_, i) => (i % 2 ? HE[(i * 5) % HE.le
 
 export function Welcome({ signedIn, onDone }: { signedIn: boolean; onDone: (l: Lang) => void }) {
   const db = supabase();
-  const [step, setStep] = useState<Step>(signedIn ? "lang" : "who");
+  const [step, setStep] = useState<Step>("lang");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
@@ -51,22 +51,6 @@ export function Welcome({ signedIn, onDone }: { signedIn: boolean; onDone: (l: L
           <p className={styles.sub}>{w.tagline}</p>
           <div className={styles.spacer} />
 
-        {step === "who" && (
-          <>
-            <p className={styles.question}>{w.who}</p>
-            <div className={styles.choices}>
-              <button type="button" className={`${styles.choice} ${styles.primary}`} onClick={() => setStep(db ? "login" : "lang")}>
-                <span className={styles.choiceMain}>{w.asInterpreter}</span>
-                <span className={styles.choiceSub}>{w.asInterpreterSub}</span>
-              </button>
-              <button type="button" className={styles.choice} onClick={() => setStep("lang")}>
-                <span className={styles.choiceMain}>{w.asGuest}</span>
-                <span className={styles.choiceSub}>{w.asGuestSub}</span>
-              </button>
-            </div>
-          </>
-        )}
-
         {step === "login" && (
           sent ? (
             <>
@@ -81,7 +65,7 @@ export function Welcome({ signedIn, onDone }: { signedIn: boolean; onDone: (l: L
               </label>
               <button type="submit" className={`${styles.choice} ${styles.primary}`}><span className={styles.choiceMain}>{w.sendLink}</span></button>
               {error && <p className={styles.alert} role="alert">{w.linkError}</p>}
-              <button type="button" className={styles.link} onClick={() => setStep("who")}>{he.back}</button>
+              <button type="button" className={styles.link} onClick={() => setStep("lang")}>{he.back}</button>
             </form>
           )
         )}
@@ -97,7 +81,7 @@ export function Welcome({ signedIn, onDone }: { signedIn: boolean; onDone: (l: L
                 </button>
               ))}
             </div>
-            {!signedIn && <button type="button" className={styles.link} onClick={() => setStep("who")}>{he.back}</button>}
+            {!signedIn && db && <button type="button" className={styles.link} onClick={() => setStep("login")}>{w.interpreterLink}</button>}
           </>
         )}
       </div>

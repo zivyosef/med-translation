@@ -1,9 +1,12 @@
+"use client";
+import { useState } from "react";
 import { he } from "@/lib/i18n/he";
 import type { Lang, PublicTranslation, Term } from "@/lib/types";
 import { audioUrl } from "@/lib/audio";
 import { CopyButton } from "./CopyButton";
 import { PlayButton } from "./PlayButton";
 import { StatusBadge } from "./StatusBadge";
+import { ShowPatient } from "./ShowPatient";
 
 interface Props {
   term: Term;
@@ -18,6 +21,7 @@ interface Props {
 export function TermCard({ term, topicName, lang, translation, isFavorite, onToggleFavorite }: Props) {
   const native = he.langs[lang].native;
   const audio = translation?.audio_path ? audioUrl(translation.audio_path) : null;
+  const [showing, setShowing] = useState(false);
   return (
     <article className="stack">
       <div className="term-head">
@@ -61,6 +65,11 @@ export function TermCard({ term, topicName, lang, translation, isFavorite, onTog
                 {he.aiWarning}
               </p>
             )}
+            <button type="button" className="btn ghost show-btn" onClick={() => setShowing(true)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
+              {he.showPatient}
+            </button>
+            {showing && <ShowPatient termHe={term.he} lang={lang} translation={translation} onClose={() => setShowing(false)} />}
             {translation.status !== "draft" && translation.reviewer_name && (
               <span className="meta">{he.by} {translation.reviewer_name}{translation.reviewed_at ? `, ${new Date(translation.reviewed_at).toLocaleDateString("he-IL")}` : ""}</span>
             )}

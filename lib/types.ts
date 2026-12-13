@@ -46,3 +46,25 @@ export interface PublicTranslation {
 export interface Translation extends PublicTranslation {
   drafter_note_he: string;
 }
+
+// טפסים מתורגמים: טופס אחד (בעברית), וקובץ PDF לכל שפה
+export type FormLang = "he" | Lang;
+
+export interface MedForm {
+  id: number;
+  title_he: string;
+  description_he: string;
+  source: string;
+  topic_id: number | null;
+  sort: number;
+}
+
+export interface FormFile {
+  id: number;
+  form_id: number;
+  lang: FormLang;
+  file_path: string;
+  translated_by: string;
+  published: boolean;
+  uploaded_at: string;
+}
