@@ -1,5 +1,5 @@
 "use client";
-// מסך מלא להפנות אל המטופל: התרגום בגדול, וההקשר הקליני בשפה שלו.
+// מסך מלא להפנות אל המטופל: התרגום בגדול, וההגדרה בשפה שלו.
 // טיוטת AI נשארת מסומנת גם כאן, כדי שהצוות לא יסמוך עליה בלי לבדוק.
 import { useEffect, useRef } from "react";
 import { he } from "@/lib/i18n/he";
@@ -27,8 +27,9 @@ export function ShowPatient({ termHe, lang, translation, onClose }: Props) {
       <div className="show-inner">
         <p className="show-he">{termHe}</p>
         <p lang={lang} dir="ltr" className="show-tr">{translation.text}</p>
-        {translation.clinical_context && <p lang={lang} dir="ltr" className="show-ctx">{translation.clinical_context}</p>}
+        {translation.explain && <p lang={lang} dir="ltr" className="show-ctx">{translation.explain}</p>}
         {translation.status === "draft" && <p className="warn" role="note">{he.aiWarning}</p>}
+        {translation.status !== "draft" && translation.explain && translation.explain_status === "draft" && <p className="warn" role="note">{he.definitionDraft}</p>}
         <button type="button" className="btn primary show-close" onClick={() => ref.current?.close()}>{he.closeShow}</button>
       </div>
     </dialog>

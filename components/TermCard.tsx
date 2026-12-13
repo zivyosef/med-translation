@@ -72,20 +72,29 @@ export function TermCard({ term, topicName, lang, translation, isFavorite, onTog
         )}
       </section>
 
+      {/* הגדרה מורחבת של המונח, בשפת היעד ובעברית (במקום "הקשר קליני": החלטת מנהלת הפרויקט, 13.12.2026) */}
       <section className="card">
-        <div className="block">
-          <h2>{he.clinicalContext}</h2>
-          <p>{term.clinical_context_he}</p>
-        </div>
-        {translation?.clinical_context && (
+        <div className="block"><h2>{he.definition}</h2></div>
+        {translation?.explain && (
+          <>
+            <div className="tr-line">
+              <p lang={lang} dir="ltr" className="ctx-tr">{translation.explain}</p>
+              <CopyButton text={translation.explain} label={`${he.copy} ${he.definition} ${he.langs[lang].he}`} />
+            </div>
+            {translation.explain_status === "draft" && translation.status !== "draft" && (
+              <p className="warn" role="note">{he.definitionDraft}</p>
+            )}
+          </>
+        )}
+        {term.explain_he && (
           <div className="tr-line">
-            <p lang={lang} dir="ltr" className="ctx-tr">{translation.clinical_context}</p>
-            <CopyButton text={translation.clinical_context} label={`${he.copy} ${he.clinicalContext}`} />
+            <p className="ctx-tr">{term.explain_he}</p>
+            <CopyButton text={term.explain_he} label={`${he.copy} ${he.definition}`} />
           </div>
         )}
       </section>
 
-      {/* "לוודא הבנה" ו"הסבר בעברית פשוטה" הוסרו מהכרטיס (החלטת מנהלת הפרויקט, 13.12.2026). השדות נשארים במסד */}
+      {/* "לוודא הבנה" הוסר מהכרטיס (החלטת מנהלת הפרויקט, 13.12.2026). השדה נשאר במסד */}
       {(term.cultural_note || translation?.cultural_note) && (
         <section className="card">
           <div className="block">

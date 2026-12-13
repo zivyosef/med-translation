@@ -19,6 +19,8 @@ on conflict (id) do update set role = excluded.role, display_name = excluded.dis
 select set_config('test.id1', (select min(id) from public.translations where status = 'draft')::text, true),
        set_config('test.id2', (select min(id) from public.translations where status = 'draft'
                                and id > (select min(id) from public.translations where status = 'draft'))::text, true);
+-- הגדרת AI לבדיקה על התרגום הראשון
+update public.translations set explain = 'הגדרה לבדיקה', explain_status = 'draft' where id = current_setting('test.id1')::bigint;
 
 
 -- 1. אנונימי: לא רואה טיוטות, לא יכול לעדכן, לא יכול להפעיל את פונקציית התיקוף
@@ -93,6 +95,7 @@ begin
 
   r := public.review_translation(v_id, 'approve');
   if r.status <> 'verified' or r.reviewer_name <> 'בודקת' then raise exception 'FAIL: approve did not apply'; end if;
+  if r.explain_status <> 'verified' then raise exception 'FAIL: approve did not verify the definition'; end if;
   r := public.review_translation(current_setting('test.id2')::bigint, 'correct', 'טקסט מתוקן', 'הקשר מתוקן', null, 'הגייה');
   if r.status <> 'corrected' or r.text <> 'טקסט מתוקן' or r.translit_he <> 'הגייה' then raise exception 'FAIL: correct did not apply'; end if;
 
@@ -231,6 +234,17 @@ begin
   if n <> 0 then raise exception 'FAIL: validator changed form publishing'; end if;
 end $$;
 reset role;
+
+-- 6. הגדרה שלא אומתה לא יוצאת מהתצוגה הציבורית, גם כשתרגום המונח אומת
+update public.translations set explain_status = 'draft' where id = current_setting('test.id1')::bigint;
+do $$
+declare n int;
+begin
+  select count(*) into n from public.public_translations where id = current_setting('test.id1')::bigint and explain <> '';
+  if n <> 0 then raise exception 'FAIL: public view leaks an unreviewed definition'; end if;
+  select count(*) into n from public.reader_translations where id = current_setting('test.id1')::bigint and explain_status = 'draft';
+  if n <> 1 then raise exception 'FAIL: readers do not get the definition status'; end if;
+end $$;
 
 select 'RLS OK' as result;
 rollback;

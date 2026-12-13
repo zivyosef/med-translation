@@ -84,9 +84,9 @@ export default function ValidatePage() {
     () => inLang.filter((r) => topic === 0 || termById.get(r.term_id)?.topic_id === topic),
     [inLang, topic, termById],
   );
-  const visible = useMemo(() => inTopic.filter((r) => r.status === status), [inTopic, status]);
-  const done = inLang.filter((r) => r.status !== "draft").length;
-  const count = (s: Status) => inTopic.filter((r) => r.status === s).length;
+  const visible = useMemo(() => inTopic.filter((r) => reviewStatus(r) === status), [inTopic, status]);
+  const done = inLang.filter((r) => reviewStatus(r) !== "draft").length;
+  const count = (s: Status) => inTopic.filter((r) => reviewStatus(r) === s).length;
 
   // אחרי שמירה: טוענים מחדש, ובתור עוברים למונח הבא
   async function afterSave(from: Mode) {
@@ -135,7 +135,7 @@ export default function ValidatePage() {
       />
     ) : <p className="notice">{t.queueDone}</p>;
   } else {
-    const drafts = inTopic.filter((r) => r.status === "draft").map((r) => r.id);
+    const drafts = inTopic.filter((r) => reviewStatus(r) === "draft").map((r) => r.id);
     content = (
       <>
         <div className={styles.chips} role="group" aria-label={he.nav.topics}>
@@ -202,6 +202,11 @@ export default function ValidatePage() {
   );
 }
 
+// תרגום שאומת אבל ההגדרה שלו עוד לא, חוזר לרשימת הממתינים
+function reviewStatus(r: Translation): Status {
+  return r.explain && r.explain_status === "draft" ? "draft" : r.status;
+}
+
 // אישור מהיר. משותף לרשימה ולתור
 function useApprove(row: Translation, onApproved: () => Promise<void>) {
   const [busy, setBusy] = useState(false);
@@ -219,7 +224,7 @@ function useApprove(row: Translation, onApproved: () => Promise<void>) {
 }
 
 function Pill({ row }: { row: Translation }) {
-  if (row.status === "draft") return <span className={`${styles.pill} ${styles[row.confidence]}`}>{t.confidence[row.confidence]}</span>;
+  if (reviewStatus(row) === "draft") return <span className={`${styles.pill} ${styles[row.confidence]}`}>{t.confidence[row.confidence]}</span>;
   return <span className={`${styles.pill} ${styles[row.status]}`}>✓ {row.status === "corrected" ? t.correctedBadge : t.verifiedBadge}</span>;
 }
 
@@ -227,9 +232,9 @@ function DraftDetails({ row, term }: { row: Translation; term: Term }) {
   return (
     <>
       <p className={styles.label}>{t.hebrewContext}</p>
-      <p style={{ margin: 0 }}>{term.clinical_context_he}</p>
+      <p style={{ margin: 0 }}>{term.explain_he}</p>
       <p className={styles.label}>{t.context}</p>
-      <p lang={row.lang} dir="ltr" className={styles.trCtx}>{row.clinical_context}</p>
+      <p lang={row.lang} dir="ltr" className={styles.trCtx}>{row.explain}</p>
       {row.status === "draft" && row.drafter_note_he && <p className={styles.note}>{t.drafterNote}: {row.drafter_note_he}</p>}
       {row.reviewer_name && <p className="meta">{he.by} {row.reviewer_name}</p>}
     </>
@@ -278,12 +283,12 @@ function QueueItem({ row, term, topicName, pos, total, onApproved, onCorrect, on
       <h2 className={styles.queueTerm}>{term.he}</h2>
       <section className="card">
         <p className={styles.label}>{t.hebrewContext}</p>
-        <p style={{ margin: 0 }}>{term.clinical_context_he}</p>
+        <p style={{ margin: 0 }}>{term.explain_he}</p>
       </section>
       <section className={`card ${styles.draftCard}`}>
         <div className="card-top"><p className={styles.label}>{t.aiDraft}</p><Pill row={row} /></div>
         <p lang={row.lang} dir="ltr" className={styles.trBig}>{row.text}</p>
-        <p lang={row.lang} dir="ltr" className={styles.trCtx}>{row.clinical_context}</p>
+        <p lang={row.lang} dir="ltr" className={styles.trCtx}>{row.explain}</p>
         {row.drafter_note_he && <p className={styles.note}>{t.drafterNote}: {row.drafter_note_he}</p>}
       </section>
       {error && <p className="notice" role="alert">{t.error}</p>}
@@ -298,12 +303,12 @@ function QueueItem({ row, term, topicName, pos, total, onApproved, onCorrect, on
   );
 }
 
-// מסך C: תיקון התרגום, ההקשר, ההגייה והערה תרבותית
+// מסך C: תיקון התרגום, ההגדרה, ההגייה והערה תרבותית
 function EditForm({ row, term, onCancel, onSaved, onAudioChanged }: {
   row: Translation; term: Term; onCancel: () => void; onSaved: () => Promise<void>; onAudioChanged: () => Promise<void>;
 }) {
   const [text, setText] = useState(row.text);
-  const [ctx, setCtx] = useState(row.clinical_context);
+  const [ctx, setCtx] = useState(row.explain);
   const [translit, setTranslit] = useState(row.translit_he);
   const [cultural, setCultural] = useState(row.cultural_note);
   const [busy, setBusy] = useState(false);
@@ -315,7 +320,7 @@ function EditForm({ row, term, onCancel, onSaved, onAudioChanged }: {
     if (!db) return;
     setBusy(true); setError(false);
     const { error: err } = await db.rpc("review_translation", {
-      p_translation_id: row.id, p_action: "correct", p_text: text, p_clinical_context: ctx,
+      p_translation_id: row.id, p_action: "correct", p_text: text, p_explain: ctx,
       p_cultural_note: cultural, p_translit_he: translit,
     });
     setBusy(false);
@@ -330,7 +335,7 @@ function EditForm({ row, term, onCancel, onSaved, onAudioChanged }: {
         <button type="button" className="btn ghost" onClick={onCancel}>{t.cancel}</button>
       </div>
       <strong className="review-title">{term.he}</strong>
-      <p className="meta meta-lg" style={{ margin: 0 }}>{term.clinical_context_he}</p>
+      <p className="meta meta-lg" style={{ margin: 0 }}>{term.explain_he}</p>
       <label className="field"><span>{t.term}</span>
         <input lang={row.lang} dir="ltr" value={text} onChange={(e) => setText(e.target.value)} required />
       </label>

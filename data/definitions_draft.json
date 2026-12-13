@@ -1,0 +1,802 @@
+[
+ {
+  "term_id": 1,
+  "lang": "ti",
+  "explain": "ነፍሲ ወከፍ ነባሪ እስራኤል ዝምዝገበሉ ትካል እዩ። ብኡ ኣቢሉ ሓካይም፣ መርመራታትን መድሃኒታትን ይረክብ። ኣርባዕተ ኣለዉ፦ ክላሊት፣ መካቢ፣ መኡሓደትን ለኡሚትን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 2,
+  "lang": "ti",
+  "explain": "ኣብ ፈንድ ጥዕና ቀዋሚ ሓኪም ናይቲ ሕሙም። ንዝኾነ ህጹጽ ዘይኮነ ጸገም ቀዳማይ መኸዲ እዩ። ናብ መርመራታትን ናብ ፍሉያት ሓካይምን ይሰድድ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 3,
+  "lang": "ti",
+  "explain": "ሓደ ፍሉይ ክፋል ኣካላት ዝተምሃረ ሓኪም፣ ንኣብነት ልቢ፣ ቆርበት ወይ ዓይኒ። መብዛሕትኡ ግዜ ካብ ሓኪም ስድራቤት ሪፈራል ሒዝካ ትኸዶ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 4,
+  "lang": "ti",
+  "explain": "ክሊኒክ ናይ ፍሉይ ሓኪም፣ መብዛሕትኡ ግዜ ኣብ ሆስፒታል። ብቆጸራ ትመጽእ፣ ትምርመር፣ ብኡ መዓልቲ ድማ ናብ ገዛ ትምለስ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 5,
+  "lang": "ti",
+  "explain": "ኣብ ሆስፒታል ክፍሊ ህጹጽ ሕክምና። ኩሉ ግዜ ክፉት እዩ፣ ብዘይ ቆጸራ፣ ንህጹጽ ወይ ሓደገኛ ኩነታት።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 6,
+  "lang": "ti",
+  "explain": "ኣብ ክፍሊ ህጹጽ ቀዳመይቲ መርመራ። ነርስ መን ቅድም ከም ዝርአ እትውስን ብመሰረት ክብደት ኩነታት እምበር ብመሰረት ኣመጻጽኣ ኣይኮነን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 7,
+  "lang": "ti",
+  "explain": "ኣብ ሆስፒታል ተዓቚቦም ዝሕከሙ ሕሙማት ዝጸንሑሉ ክፋል፣ ከም ዓይነት ጸገም። ንኣብነት ክፍሊ ውሽጣዊ ሕክምና ወይ ክፍሊ መጥባሕቲ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 8,
+  "lang": "ti",
+  "explain": "ኩሎም ሰራሕተኛታት ኣብ ዘይብሉ ግዜ፣ ለይቲ፣ ኣብ መወዳእታ ሰሙንን ኣብ በዓልን ሓላፍነት ናይቲ ክፍሊ ዝወስድ ሓኪም።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 9,
+  "lang": "ti",
+  "explain": "ኣብቲ ክፍሊ ሓላፊት ናይ ፈረቓ ዝኾነት ነርስ ወይ ሓላፊ ነርስ። ንዝኾነ ጸገም ወይ ሕቶ ኣብቲ ክፍሊ ናብኣ ትኸይድ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 10,
+  "lang": "ti",
+  "explain": "ኣብ ኩሉ ምስ ሕማም ዝተኣሳሰር ዝሕግዝ ክኢላ፦ መሰላት፣ ውሕስና፣ መንበሪ፣ ስራሕ፣ ስድራቤትን ግዜ ቅልውላውን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 11,
+  "lang": "ti",
+  "explain": "ንነፍሲ ወከፍ ሕሙም እንታይ ከም ዝግብኦ ዝውስን ሕጊ፦ ህጹጽ ሕክምና፣ ሓበሬታ ብዛዕባ ኩነታቱ፣ ቅድሚ ሕክምና ፍቓድ፣ ምስጢራውነት፣ ክብርን ውልቃውነትን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 12,
+  "lang": "ti",
+  "explain": "ነፍሲ ወከፍ ነባሪ እስራኤል ብሕጊ ዝረኽቦ ውሕስና ጥዕና፣ ብመንገዲ ፈንድ ጥዕና። ክፍሊቱ ብመንገዲ ሃገራዊ ውሕስና (ቢቱሕ ለኡሚ) ይኽፈል።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 13,
+  "lang": "ti",
+  "explain": "ፈንድ ጥዕና ንነፍሲ ወከፍ ዝተውሐሰ ክህቦ ዝግብኦ ዝርዝር ኣገልግሎታትን መድሃኒታትን። ኣብቲ ዝርዝር ንዘየለ፣ መብዛሕትኡ ግዜ ትኸፍለሉ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 14,
+  "lang": "ti",
+  "explain": "ተወሳኺ መደብ ናይ ፈንድ ጥዕና፣ ብወርሓዊ ክፍሊት። ቅናሻትን ኣብቲ ዝርዝር ዘየለዉ ኣገልግሎታትን ይውስኽ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 15,
+  "lang": "ti",
+  "explain": "ካብ ትካል ውሕስና ዝወሃብ ፖሊሲ፣ ብወርሓዊ ክፍሊት። ተወሳኺ ኣገልግሎታት ይሽፍን፣ ንኣብነት ብዝመረጽካዮ ሓኪም መጥባሕቲ። ንወጻእተኛታት ሰራሕተኛታት መብዛሕትኡ ግዜ እቲ በይኑ ውሕስና እዩ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 16,
+  "lang": "ti",
+  "explain": "ውሕስና እንተሃለዎ እውን ሕሙም ባዕሉ ዝኸፍሎ ክፋል ዋጋ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 17,
+  "lang": "ti",
+  "explain": "ሕሙም ባዕሉ ምስ ከፈለ ውሕስና ወይ ፈንድ ጥዕና ዝመልሱሉ ገንዘብ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 18,
+  "lang": "ti",
+  "explain": "ሕሙም ንሓደ ኣገልግሎት ክኸፍል ከም ዘየድልዮ ዘርኢ ፍቓድ፣ ንኣብነት ብሰንኪ ኩነታቱ ወይ ፍሉይ መሰል።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 19,
+  "lang": "ti",
+  "explain": "ሕክምናዊ ሓበሬታ ኣብ መንጎ ሕሙምን ሰራሕተኛታት ሕክምናን ይጸንሕ፣ ብዘይ ፍቓድ ሕሙም ንኻልኦት ኣይወሃብን። ተርጓሚ እውን ምስጢር ክሕሉ ግዴታ ኣለዎ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 20,
+  "lang": "ti",
+  "explain": "ብዛዕባ ሕክምና ቅድሚ ምውሳን ምስ ካልእ ሓኪም ምምኽኻር። እዚ መሰል ሕሙም እዩ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 21,
+  "lang": "ti",
+  "explain": "ሕሙም ናበይን ስለምንታይን ከም ዝስደድ ዝገልጽ ካብ ሓኪም ዝወሃብ ሰነድ፣ ንኣብነት ናብ መርመራ ወይ ናብ ፍሉይ ሓኪም።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 22,
+  "lang": "ti",
+  "explain": "ፈንድ ጥዕና ኣብ ሆስፒታል ንዝግበር መርመራ ወይ ሕክምና ከም ዝኸፍል ዘረጋግጽ ፍቓድ። ካብ ፈንድ ይሕተት፣ መብዛሕትኡ ግዜ ብመርበብ ሓበሬታ ወይ ብኣፕሊኬሽን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 23,
+  "lang": "ti",
+  "explain": "ንሓኪም ወይ ንመርመራ ቆጸራ ምሓዝ፣ ብተሌፎን፣ ብመርበብ ሓበሬታ ወይ ብኣፕሊኬሽን ናይ ፈንድ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 24,
+  "lang": "ti",
+  "explain": "ዕለት፣ ሰዓት፣ ቦታን መምርሒታት ምድላው ንቆጸራን ዘለዎ መልእኽቲ ወይ ደብዳበ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 25,
+  "lang": "ti",
+  "explain": "ቆጸራታት ዝሕዙሉ፣ ዝቕየሩሉን ዝስረዙሉን ማእከል ተሌፎን ናይ ፈንድ ወይ ሆስፒታል።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 26,
+  "lang": "ti",
+  "explain": "ሓኪም ምጽባይ ከም ዘይከኣል ምስ ዝሓስብ ካብ ልሙድ ቀልጢፉ ዝሕዝ ቆጸራ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 27,
+  "lang": "ti",
+  "explain": "ብቕልጡፍ ቦታ ኣብ ዘይብሉ ግዜ ንቆጸራ፣ ንመጥባሕቲ ወይ ንሕክምና ዝጽበዩ ሕሙማት ዝርዝር።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 28,
+  "lang": "ti",
+  "explain": "ቅድሚ መርመራ ወይ መጥባሕቲ ንውሱናት ሰዓታት ዘይምብላዕ፣ ሓሓሊፉ ድማ ዘይምስታይ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 29,
+  "lang": "ti",
+  "explain": "ቅድሚ መርመራ ክግበር ዘለዎ፣ ንኣብነት ጾም፣ መድሃኒት ምቁራጽ ወይ ማይ ምስታይ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 30,
+  "lang": "ti",
+  "explain": "ሕክምና ከመይ ይሰርሕ ከም ዘሎ ወይ ከመይ ትሓዊ ከም ዘለኻ ንምርኣይ ምስ ሓኪም ዝግበር ዳግማይ ቆጸራ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 31,
+  "lang": "ti",
+  "explain": "ኣብ ሆስፒታል፣ ኣብ ክፍሊ፣ ኣብ ዓራት ኮይንካ ለይትን መዓልትን ሕክምና እናረኸብካ ምጽናሕ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 32,
+  "lang": "ti",
+  "explain": "ሕክምና ከም ዘድሊ ገና ንጹር እንተዘይኮነ እውን ሰራሕተኛታት ኩነታቱ ንኽከታተሉ ሕሙም ኣብ ሆስፒታል ይጸንሕ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 33,
+  "lang": "ti",
+  "explain": "ሕሙም ናብ ክፍሊ ዝበጽሓሉ ደረጃ፦ ምዝገባ፣ ሕቶታት ነርስን መርመራ ሓኪምን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 34,
+  "lang": "ti",
+  "explain": "ሓካይም ኣብ መንጎ ሕሙማት እናዞሩ ብዛዕባ ቀጻልነት ሕክምና ዝውስኑሉ ናይ ንግሆ ዙርያ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 35,
+  "lang": "ti",
+  "explain": "ብመንገዲ ኣብ ሰራውር ደም ዘሎ ሻምብቆ ናብ ኣካላት ዝኣቱ ፈሳሲ ወይ መድሃኒት።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 36,
+  "lang": "ti",
+  "explain": "ኩነታት ኣካላት ዘርእዩ መሰረታዊ መለክዒታት፦ ህርመት ልቢ፣ ጸቕጢ ደም፣ ረስኒ፣ ምስትንፋስን ደረጃ ቃንዛን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 37,
+  "lang": "ti",
+  "explain": "ሕሙም ካብ ሆስፒታል ክወጽእ ከሎ ዝቕበሎ ሰነድ፦ እንታይ ነይሩ፣ እንታይ ተገይሩ፣ ኣየኖት መድሃኒታትን ቀጺሉ እንታይ ክገብርን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 38,
+  "lang": "ti",
+  "explain": "ድሕሪ ካብ ሆስፒታል ምውጻእ ንሕሙም ዝወሃባ መምርሒታት፦ መድሃኒት፣ ንጥፈት፣ መሸፈኒ ቁስሊ፣ መግቢ፣ መዓስ ደጊምካ ትመጽእን።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 39,
+  "lang": "ti",
+  "explain": "ኣብ ሆስፒታል ብመዓልቲ ዝወሃብ ሕክምና፣ ኣብኡ ብዘይ ምሕዳር። ምሸት ናብ ገዛ ትምለስ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 40,
+  "lang": "ti",
+  "explain": "ሕሙም ሓሚሙ ወይ ኣብ ሆስፒታል ኣትዩ ክሰርሕ ከም ዘይከኣለ ዘርኢ ካብ ሓኪም ዝወሃብ ሰነድ፣ ንወሃብ ስራሕ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 41,
+  "lang": "ti",
+  "explain": "ሕሙም ንሕክምና ዝሰማማዕ፣ እቲ ሕክምና እንታይ ምዃኑ፣ ሓደጋታቱን ኣማራጺታቱን ተገሊጽሉ ምስ ተረድኦ ጥራይ እዩ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 42,
+  "lang": "ti",
+  "explain": "ሕሙም መብርሂ ምስ ረኸበ ቅድሚ መጥባሕቲ ወይ ሕክምናዊ ተግባር ዝፍርመሉ ሰነድ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 43,
+  "lang": "ti",
+  "explain": "ድሕሪ መርመራን ምጽራይን ስም ናይቲ ሕክምናዊ ጸገም።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 44,
+  "lang": "ti",
+  "explain": "ሕማም ከመይ ከም ዝቕጽልን ዕድል ምሕዋይ እንታይ ምዃኑን ግምት ሓኪም።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 45,
+  "lang": "ti",
+  "explain": "ሳሕቲ እንተኾኑ እውን ብሰንኪ ሕክምና ወይ መጥባሕቲ ክፍጠሩ ዝኽእሉ ዘይድለዩ ነገራት።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 46,
+  "lang": "ti",
+  "explain": "ብዘይካ እቲ ዝድለ ሳዕቤን፣ ዘይድለዩ ሳዕቤናት ናይ መድሃኒት ወይ ሕክምና።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 47,
+  "lang": "ti",
+  "explain": "ንሓደ ጸገም ካልኦት ኣማራጺታት ሕክምና፣ ዘይምሕካም እውን ሓዊስካ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 48,
+  "lang": "ti",
+  "explain": "ኣብ ግዜ መጥባሕቲ ሕሙም ክድቅስን ገለ ከይስምዖን ዝገብር መድሃኒት።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 49,
+  "lang": "ti",
+  "explain": "ሕሙም ሕክምና ዘይምቕባል ዝወሰኖ ውሳነ። እዚ መሰሉ እዩ፣ ሰራሕተኛታት ድማ እንታይ ማለት ምዃኑ ክገልጹሉ ኣለዎም።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 50,
+  "lang": "ti",
+  "explain": "ባዕሉ ክውስን ዘይክእል ሰብ ወኪሉ ክውስን ቤት ፍርዲ ዝሸሞ ሰብ፣ ንኣብነት ቆልዓ ወይ ብቑዕ ዘይኮነ ዓቢ ሰብ።",
+  "status": "draft",
+  "confidence": "low",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 1,
+  "lang": "am",
+  "explain": "እያንዳንዱ የእስራኤል ነዋሪ የሚመዘገብበት ድርጅት ነው። በእሱ በኩል ሐኪሞችን፣ ምርመራዎችንና መድኃኒቶችን ያገኛሉ። አራት አሉ፦ ክላሊት፣ መካቢ፣ መኡሐደት እና ሌኡሚት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 2,
+  "lang": "am",
+  "explain": "በጤና መድን ፈንዱ ውስጥ የታካሚው ቋሚ ሐኪም። አስቸኳይ ላልሆነ ማንኛውም ችግር የመጀመሪያው መሄጃ ነው። ወደ ምርመራዎችና ወደ ስፔሻሊስት ሐኪሞች ይልካል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 3,
+  "lang": "am",
+  "explain": "በአንድ የሰውነት ክፍል ላይ የተማረ ሐኪም፣ ለምሳሌ ልብ፣ ቆዳ ወይም ዓይን። ብዙውን ጊዜ ከቤተሰብ ሐኪም ሪፈራል ይዘው ይመጣሉ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 4,
+  "lang": "am",
+  "explain": "የስፔሻሊስት ሐኪም ክሊኒክ፣ ብዙውን ጊዜ በሆስፒታል ውስጥ። በቀጠሮ ይመጣሉ፣ ይመረመራሉ እና በዚያው ቀን ወደ ቤት ይመለሳሉ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 5,
+  "lang": "am",
+  "explain": "በሆስፒታል ውስጥ የድንገተኛ ሕክምና ክፍል። ሁልጊዜ ክፍት ነው፣ ያለ ቀጠሮ፣ ለአስቸኳይ ወይም አደገኛ ሁኔታዎች።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 6,
+  "lang": "am",
+  "explain": "በድንገተኛ ክፍል የመጀመሪያው ምርመራ። ነርሷ ማን መጀመሪያ እንደሚታይ የምትወስነው እንደ ሁኔታው ክብደት እንጂ እንደ አመጣጥ ቅደም ተከተል አይደለም።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 7,
+  "lang": "am",
+  "explain": "ተኝተው የሚታከሙ ታካሚዎች የሚቆዩበት የሆስፒታል ክፍል፣ እንደ ችግሩ ዓይነት። ለምሳሌ የውስጥ ደዌ ወይም የቀዶ ሕክምና ክፍል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 8,
+  "lang": "am",
+  "explain": "ሙሉ ሠራተኞች በሌሉበት ጊዜ፣ በሌሊት፣ በሳምንቱ መጨረሻ እና በበዓል ቀን ለክፍሉ ኃላፊ የሆነው ሐኪም።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 9,
+  "lang": "am",
+  "explain": "በክፍሉ ውስጥ ለፈረቃው ኃላፊ የሆነችው ነርስ ወይም ነርሱ። በክፍሉ ውስጥ ለማንኛውም ችግር ወይም ጥያቄ የሚጠየቁት እነሱ ናቸው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 10,
+  "lang": "am",
+  "explain": "ከበሽታው ጋር በተያያዙ ነገሮች ሁሉ የሚረዳ ባለሙያ፦ መብቶች፣ መድን፣ መኖሪያ፣ ሥራ፣ ቤተሰብ እና የችግር ጊዜ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 11,
+  "lang": "am",
+  "explain": "ለእያንዳንዱ ታካሚ ምን እንደሚገባው የሚወስን ሕግ፦ የድንገተኛ ሕክምና፣ ስለ ሁኔታው መረጃ፣ ከሕክምና በፊት ፈቃድ፣ ምስጢራዊነት፣ ክብር እና ግላዊነት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 12,
+  "lang": "am",
+  "explain": "እያንዳንዱ የእስራኤል ነዋሪ በሕግ የሚያገኘው መድን፣ በጤና መድን ፈንዱ በኩል። ክፍያው በብሔራዊ ኢንሹራንስ (ቢቱሕ ሌኡሚ) በኩል ይከፈላል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 13,
+  "lang": "am",
+  "explain": "የጤና መድን ፈንዱ ለእያንዳንዱ ዋስትና ላለው ሰው መስጠት ያለበት የአገልግሎቶችና የመድኃኒቶች ዝርዝር። በዝርዝሩ ውስጥ ለሌለው ነገር ብዙውን ጊዜ ይከፈላል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 14,
+  "lang": "am",
+  "explain": "የጤና መድን ፈንዱ ተጨማሪ ፕሮግራም፣ በወርሃዊ ክፍያ። ቅናሾችንና በዝርዝሩ ውስጥ የሌሉ አገልግሎቶችን ይጨምራል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 15,
+  "lang": "am",
+  "explain": "ከኢንሹራንስ ኩባንያ የሚገኝ ፖሊሲ፣ በወርሃዊ ክፍያ። ተጨማሪ አገልግሎቶችን ይሸፍናል፣ ለምሳሌ በመረጡት ሐኪም ቀዶ ሕክምና። ለውጭ አገር ሠራተኞች ብዙውን ጊዜ ብቸኛው መድን ነው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 16,
+  "lang": "am",
+  "explain": "መድን ቢኖረውም ታካሚው ራሱ የሚከፍለው የዋጋው ክፍል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 17,
+  "lang": "am",
+  "explain": "ታካሚው ራሱ ከከፈለ በኋላ መድኑ ወይም የጤና መድን ፈንዱ የሚመልሱለት ገንዘብ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 18,
+  "lang": "am",
+  "explain": "ታካሚው ለአንድ አገልግሎት መክፈል እንደሌለበት የሚያሳይ ፈቃድ፣ ለምሳሌ በጤና ሁኔታው ወይም በልዩ መብት ምክንያት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 19,
+  "lang": "am",
+  "explain": "የሕክምና መረጃ በታካሚውና በሕክምና ባለሙያዎች መካከል ይቆያል፣ ያለ ታካሚው ፈቃድ ለሌሎች አይሰጥም። አስተርጓሚውም ምስጢር የመጠበቅ ግዴታ አለበት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 20,
+  "lang": "am",
+  "explain": "ስለ ሕክምና ከመወሰን በፊት ከሌላ ሐኪም ጋር መመካከር። ይህ የታካሚው መብት ነው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 21,
+  "lang": "am",
+  "explain": "ታካሚው ወዴትና ለምን እንደሚላክ የሚገልጽ ከሐኪሙ የሚሰጥ ሰነድ፣ ለምሳሌ ወደ ምርመራ ወይም ወደ ስፔሻሊስት ሐኪም።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 22,
+  "lang": "am",
+  "explain": "የጤና መድን ፈንዱ በሆስፒታል ለሚደረግ ምርመራ ወይም ሕክምና እንደሚከፍል የሚያረጋግጥ ፈቃድ። ከፈንዱ ይጠየቃል፣ ብዙውን ጊዜ በድረ ገጹ ወይም በመተግበሪያው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 23,
+  "lang": "am",
+  "explain": "ለሐኪም ወይም ለምርመራ ቀን መያዝ፣ በስልክ፣ በድረ ገጽ ወይም በፈንዱ መተግበሪያ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 24,
+  "lang": "am",
+  "explain": "ቀን፣ ሰዓት፣ ቦታ እና ለቀጠሮው የዝግጅት መመሪያዎች ያሉበት መልእክት ወይም ደብዳቤ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 25,
+  "lang": "am",
+  "explain": "ቀጠሮዎች የሚያዙበት፣ የሚቀየሩበትና የሚሰረዙበት የፈንዱ ወይም የሆስፒታሉ የስልክ ማዕከል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 26,
+  "lang": "am",
+  "explain": "ሐኪሙ መጠበቅ እንደማይቻል ሲያስብ ከተለመደው በፍጥነት የሚያዝ ቀጠሮ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 27,
+  "lang": "am",
+  "explain": "ወዲያውኑ ቦታ በማይኖርበት ጊዜ ቀጠሮን፣ ቀዶ ሕክምናን ወይም ሕክምናን የሚጠብቁ ታካሚዎች ዝርዝር።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 28,
+  "lang": "am",
+  "explain": "ከምርመራ ወይም ከቀዶ ሕክምና በፊት ለተወሰኑ ሰዓታት አለመብላት፣ አንዳንድ ጊዜም አለመጠጣት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 29,
+  "lang": "am",
+  "explain": "ከምርመራ በፊት መደረግ ያለበት ነገር፣ ለምሳሌ መጾም፣ መድኃኒት ማቆም ወይም ውሃ መጠጣት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 30,
+  "lang": "am",
+  "explain": "ሕክምናው እንዴት እየሠራ እንደሆነ ወይም እንዴት እየዳኑ እንደሆነ ለማየት ከሐኪም ጋር የሚደረግ ተደጋጋሚ ቀጠሮ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 31,
+  "lang": "am",
+  "explain": "በሆስፒታል ውስጥ፣ በክፍል ውስጥ፣ በአልጋ ላይ ሆኖ ቀንና ሌሊት ሕክምና እያገኙ መቆየት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 32,
+  "lang": "am",
+  "explain": "ሕክምና እንደሚያስፈልግ ገና ግልጽ ባይሆንም ሠራተኞቹ ሁኔታውን እንዲከታተሉ ታካሚው በሆስፒታል ይቆያል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 33,
+  "lang": "am",
+  "explain": "ታካሚው ወደ ክፍሉ የሚደርስበት ደረጃ፦ ምዝገባ፣ የነርሷ ጥያቄዎች እና የሐኪሙ ምርመራ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 34,
+  "lang": "am",
+  "explain": "ሐኪሞቹ በታካሚዎች መካከል እየተዘዋወሩ ስለ ሕክምናው ቀጣይነት የሚወስኑበት የጠዋት ዙር።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 35,
+  "lang": "am",
+  "explain": "በደም ሥር ውስጥ ባለ ቱቦ በኩል ወደ ሰውነት የሚገቡ ፈሳሾች ወይም መድኃኒት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 36,
+  "lang": "am",
+  "explain": "የሰውነትን ሁኔታ የሚያሳዩ መሠረታዊ ልኬቶች፦ የልብ ምት፣ የደም ግፊት፣ ሙቀት፣ አተነፋፈስ እና የሕመም ደረጃ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 37,
+  "lang": "am",
+  "explain": "ታካሚው ከሆስፒታል ሲወጣ የሚቀበለው ሰነድ፦ ምን እንደነበረ፣ ምን እንደተደረገ፣ የትኞቹ መድኃኒቶች እና ቀጥሎ ምን ማድረግ እንዳለበት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 38,
+  "lang": "am",
+  "explain": "ከሆስፒታል ከወጡ በኋላ ለታካሚው የሚሰጡ መመሪያዎች፦ መድኃኒቶች፣ እንቅስቃሴ፣ ቁስል ማሰሪያ፣ ምግብ እና መቼ እንደገና መምጣት እንዳለበት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 39,
+  "lang": "am",
+  "explain": "በሆስፒታል ቀን ውስጥ የሚሰጥ ሕክምና፣ እዚያ ሳይተኙ። ማታ ወደ ቤት ይመለሳሉ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 40,
+  "lang": "am",
+  "explain": "ታካሚው ታሞ ወይም ሆስፒታል ተኝቶ መሥራት እንዳልቻለ የሚያሳይ ከሐኪሙ የሚሰጥ ሰነድ፣ ለአሠሪው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 41,
+  "lang": "am",
+  "explain": "ታካሚው ለሕክምና የሚስማማው ሕክምናው ምን እንደሆነ፣ አደጋዎቹ ምን እንደሆኑ እና አማራጮቹ ምን እንደሆኑ ተብራርቶለት ከተረዳ በኋላ ብቻ ነው።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 42,
+  "lang": "am",
+  "explain": "ታካሚው ማብራሪያ ካገኘ በኋላ ከቀዶ ሕክምና ወይም ከሂደት በፊት የሚፈርምበት ሰነድ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 43,
+  "lang": "am",
+  "explain": "ከምርመራና ከማጣራት በኋላ የሕክምና ችግሩ ስም።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 44,
+  "lang": "am",
+  "explain": "በሽታው እንዴት እንደሚቀጥልና የመዳን ዕድሉ ምን እንደሆነ የሐኪሙ ግምት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 45,
+  "lang": "am",
+  "explain": "ብርቅ ቢሆኑም በሕክምና ወይም በቀዶ ሕክምና ምክንያት ሊከሰቱ የሚችሉ ያልተፈለጉ ነገሮች።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 46,
+  "lang": "am",
+  "explain": "ከተፈለገው ውጤት በተጨማሪ የመድኃኒት ወይም የሕክምና ያልተፈለጉ ውጤቶች።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 47,
+  "lang": "am",
+  "explain": "ለዚያው ችግር ሌሎች የሕክምና አማራጮች፣ ሕክምና ያለማድረግ አማራጭንም ጨምሮ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 48,
+  "lang": "am",
+  "explain": "በቀዶ ሕክምና ጊዜ ታካሚው እንዲተኛና ምንም እንዳይሰማው የሚያደርግ መድኃኒት።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 49,
+  "lang": "am",
+  "explain": "ሕክምና ላለመቀበል የታካሚው ውሳኔ። ይህ መብቱ ነው፣ ሠራተኞቹም ምን ማለት እንደሆነ ሊያስረዱት ይገባል።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ },
+ {
+  "term_id": 50,
+  "lang": "am",
+  "explain": "ለራሱ መወሰን የማይችልን ሰው ወክሎ እንዲወስን ፍርድ ቤቱ የሾመው ሰው፣ ለምሳሌ ልጅ ወይም ብቁ ያልሆነ አዋቂ።",
+  "status": "draft",
+  "confidence": "medium",
+  "source": "AI draft (Claude), 2026-12-13, translated from terms_he.json 'explain'"
+ }
+]
