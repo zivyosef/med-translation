@@ -11,6 +11,8 @@
    - `supabase/migrations/0004_review_translit.sql` (שמירת הגייה בעברית במסך התיקון)
    - `supabase/migrations/0005_audio.sql` (הקלטות הגייה: מקום אחסון והרשאות)
    - `supabase/migrations/0006_forms.sql` (טפסים מתורגמים: טבלאות, מקום אחסון והרשאות)
+   - `supabase/migrations/0007_definition.sql` (הגדרה מורחבת במקום הקשר קליני, עם סטטוס תיקוף משלה)
+   - `supabase/definitions_draft.sql` (טיוטות AI של ההגדרה בטיגרית ובאמהרית. לא דורס הגדרה קיימת)
    - `supabase/seed.sql` (50 מונחים ו-100 טיוטות, כולן בסטטוס טיוטה)
    - `supabase/tests/rls_test.sql` (בדיקת הרשאות. צריך לראות `RLS OK`. לא שומר כלום)
 2. **מפתחות**: ב-Supabase, Project Settings > API. להעתיק את ה-URL ואת ה-anon key לקובץ `.env.local` (לפי `.env.example`). לא להשתמש ב-service_role.

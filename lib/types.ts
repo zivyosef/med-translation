@@ -37,6 +37,7 @@ export interface PublicTranslation {
   audio_path: string | null;
   cultural_note: string;
   status: Status;
+  explain_status: Status; // סטטוס התיקוף של ההגדרה בשפת היעד (explain)
   confidence: "low" | "medium" | "high";
   reviewer_name: string | null;
   reviewed_at: string | null;

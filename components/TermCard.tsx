@@ -35,13 +35,6 @@ export function TermCard({ term, topicName, lang, translation, isFavorite, onTog
         {term.en && <span lang="en" dir="ltr" className="term-en">{term.en}</span>}
       </div>
 
-      {term.check_understanding && (
-        <p className="check" role="note">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true" className="no-shrink"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16v.5" /></svg>
-          {he.checkUnderstanding}
-        </p>
-      )}
-
       <section className="card" aria-label={native}>
         <div className="card-top">
           <span lang={lang} className="card-lang">{native}</span>
@@ -79,29 +72,38 @@ export function TermCard({ term, topicName, lang, translation, isFavorite, onTog
         )}
       </section>
 
+      {/* הגדרה מורחבת של המונח, בשפת היעד ובעברית (במקום "הקשר קליני": החלטת מנהלת הפרויקט, 13.12.2026) */}
       <section className="card">
-        <div className="block">
-          <h2>{he.clinicalContext}</h2>
-          <p>{term.clinical_context_he}</p>
-        </div>
-        {translation?.clinical_context && (
+        <div className="block"><h2>{he.definition}</h2></div>
+        {translation?.explain && (
+          <>
+            <div className="tr-line">
+              <p lang={lang} dir="ltr" className="ctx-tr">{translation.explain}</p>
+              <CopyButton text={translation.explain} label={`${he.copy} ${he.definition} ${he.langs[lang].he}`} />
+            </div>
+            {translation.explain_status === "draft" && translation.status !== "draft" && (
+              <p className="warn" role="note">{he.definitionDraft}</p>
+            )}
+          </>
+        )}
+        {term.explain_he && (
           <div className="tr-line">
-            <p lang={lang} dir="ltr" className="ctx-tr">{translation.clinical_context}</p>
-            <CopyButton text={translation.clinical_context} label={`${he.copy} ${he.clinicalContext}`} />
+            <p className="ctx-tr">{term.explain_he}</p>
+            <CopyButton text={term.explain_he} label={`${he.copy} ${he.definition}`} />
           </div>
         )}
       </section>
 
-      <section className="card">
-        <div className="block"><h2>{he.explain}</h2><p>{term.explain_he}</p></div>
-        {(term.cultural_note || translation?.cultural_note) && (
+      {/* "לוודא הבנה" הוסר מהכרטיס (החלטת מנהלת הפרויקט, 13.12.2026). השדה נשאר במסד */}
+      {(term.cultural_note || translation?.cultural_note) && (
+        <section className="card">
           <div className="block">
             <h2>{he.culturalNote}</h2>
             {term.cultural_note && <p>{term.cultural_note}</p>}
             {translation?.cultural_note && <p>{translation.cultural_note}</p>}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </article>
   );
 }

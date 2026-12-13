@@ -19,7 +19,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
    - Language selector (ti / am), persisted in `localStorage`. First run forces a choice.
    - Bidirectional search: query matches `terms.he`, `terms.aliases`, `terms.en`, and `translations.text` for the selected language. English is case-insensitive and also matches abbreviations (ER, ICU, IV). Normalize: strip niqqud, geresh/gershayim variants (״ ″ " '), whitespace; Ge'ez matched as-is (NFC).
    - Until the validation round is done (owner decision 2026-11-30), interpreters read `reader_translations`: verified/corrected rows **and AI drafts**, without drafter notes. A draft is always shown with a yellow warning "תרגום AI שעוד לא אומת על ידי מתורגמן" (icon + text), and marked in the results list. `public_translations` stays verified-only and is what patient mode will use.
-   - Results list → term card: he, English (always shown, `dir="ltr" lang="en"`), translation (Ge'ez, `dir="ltr"`, `lang` set) with copy, clinical context (target language + Hebrew, each with copy), plain explanation, interpreter & cultural notes, validator + date. (`staff_says` / `patient_says` stay in the DB but are not shown on the card: owner decision 2026-11-30.)
+   - Results list → term card: he, English (always shown, `dir="ltr" lang="en"`), translation (Ge'ez, `dir="ltr"`, `lang` set) with copy, clinical context (target language + Hebrew, each with copy), definition, cultural notes, validator + date. **Definition (owner decision 2026-12-13)** replaces clinical context on the card: an expanded definition of the term (e.g. בצום = not eating, sometimes not drinking, for some hours before a test), not an example sentence. Hebrew = `terms.explain_he`; target language = `translations.explain` with its own `explain_status` (a verified term with an unreviewed definition still shows the definition draft warning, and `public_translations` blanks unreviewed definitions). `clinical_context` stays in the DB but is not shown. (`staff_says` / `patient_says` stay in the DB but are not shown on the card: owner decision 2026-11-30.)
    - Empty result: "המונח עוד לא במאגר" + (later) "suggest a term".
    - Staff speed (2026-12-13): search box focused on open; forgiving match (typos by word length, final letters, full/defective spelling ו/י, Hebrew prefix letters ו/ה/ב/ל/מ/ש/כ; 1-2 letter queries match word starts only); Enter opens the first result; copy + play inline in each result row; "הצגה למטופל" full-screen view (translation + target-language clinical context, draft warning kept).
 2. **Validator mode**
@@ -27,7 +27,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
    - Actions per (term, language): **approve** → `status='verified'`; **correct** → new text/clinical context/note, `status='corrected'`. Every action appends a row to `translation_reviews` (audit log; never update history in place).
 
 3. **Check-understanding & numbers**
-   - Terms with `check_understanding=true` (doses, dates, test prep, discharge instructions, side effects) show a "לוודא הבנה" badge (icon + text) on the card.
+   - ~~Terms with `check_understanding=true` show a "לוודא הבנה" badge on the card.~~ Removed from the card (owner decision 2026-12-13); the field stays in the DB.
    - ~~A "מספרים ותאריכים" help card (from `data/numbers_he.json`, based on the course style sheet): correct Hebrew forms for counts by gender, dates, ordinals, fractions, temperatures. One tap from the search screen. Removed from the app (owner decision 2026-11-30); `data/numbers_he.json` kept for later.~~
 4. **Phone-call mode** (most ti/am work is via the national phone interpreting line). **Toggle and bottom thumb-zone layout removed for now (owner decision 2026-11-30).** Still active: silent UI, live results, last 10 terms, screen wake lock on the term card.
    - One-handed: search field and primary actions in the bottom thumb zone; no action needs two hands or a long press.
@@ -74,6 +74,7 @@ translations(id, term_id, lang check (lang in ('ti','am')), text, translit_he, e
              status check (status in ('draft','verified','corrected')) default 'draft',
              reviewed_by uuid null, reviewed_at timestamptz null, audio_path text null,
              unique(term_id, lang))
+translations.explain_status check (in draft/verified/corrected) default draft  -- 0007
 translation_reviews(id, translation_id, reviewer uuid, action ('approve'|'correct'), before jsonb, after jsonb, created_at)
 profiles(id uuid references auth.users, display_name, role ('validator'|'admin'))
 forms(id, title_he, description_he, source, topic_id null, sort, created_at)
