@@ -7,8 +7,8 @@ const heebo = Heebo({ subsets: ["hebrew", "latin"], weight: ["400", "500", "700"
 const ethiopic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], weight: ["400", "600", "700"], variable: "--font-ethiopic" });
 
 export const metadata: Metadata = {
-  title: "מילון רפואי למתורגמנים",
-  description: "מונחים רפואיים בעברית, טיגרית ואמהרית, עם תיקוף של מתורגמנים",
+  title: "מילון רפואי: עברית, טיגרית, אמהרית",
+  description: "מונחים רפואיים לצוות בעברית, טיגרית ואמהרית, שנבדקים על ידי מתורגמנים רפואיים",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "מילון רפואי" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },

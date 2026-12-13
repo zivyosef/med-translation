@@ -7,10 +7,12 @@ begin;
 -- משתמשי בדיקה: מתקף ומשתמש ממתין
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'validator@test.local'),
-  ('00000000-0000-0000-0000-0000000000b2', 'pending@test.local');
+  ('00000000-0000-0000-0000-0000000000b2', 'pending@test.local'),
+  ('00000000-0000-0000-0000-0000000000c3', 'admin@test.local');
 insert into public.profiles (id, display_name, role) values
   ('00000000-0000-0000-0000-0000000000a1', 'בודקת', 'validator'),
-  ('00000000-0000-0000-0000-0000000000b2', 'ממתין', 'pending')
+  ('00000000-0000-0000-0000-0000000000b2', 'ממתין', 'pending'),
+  ('00000000-0000-0000-0000-0000000000c3', 'מנהלת', 'admin')
 on conflict (id) do update set role = excluded.role, display_name = excluded.display_name;
 
 -- שני תרגומי טיוטה לבדיקה. נשמרים כהגדרה זמנית (לא טבלה) כדי שכל תפקיד יוכל לקרוא אותם
@@ -164,6 +166,69 @@ begin
   if n <> 1 then raise exception 'FAIL: readers do not see the audio'; end if;
   r := public.set_translation_audio(v_id, null);
   if r.audio_path is not null then raise exception 'FAIL: audio not removed'; end if;
+end $$;
+reset role;
+
+-- 5. טפסים: רק admin יוצר טופס ומעלה קובץ. כולם רואים רק קבצים שפורסמו
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c3"}', true);
+do $$
+declare v_form bigint;
+begin
+  insert into public.forms (title_he) values ('טופס בדיקה') returning id into v_form;
+  perform set_config('test.form', v_form::text, true);
+  insert into storage.objects (bucket_id, name) values ('forms', v_form || '/ti-1700000000000.pdf');
+  insert into public.form_files (form_id, lang, file_path, published) values (v_form, 'ti', v_form || '/ti-1700000000000.pdf', true);
+  insert into public.form_files (form_id, lang, file_path, published) values (v_form, 'am', v_form || '/am-1700000000000.pdf', false);
+  begin
+    insert into storage.objects (bucket_id, name) values ('forms', 'evil.exe');
+    raise exception 'FAIL: admin uploaded a bad form path';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
+set local role anon;
+select set_config('request.jwt.claims', '', true);
+do $$
+declare n int;
+begin
+  select count(*) into n from public.forms where id = current_setting('test.form')::bigint;
+  if n <> 1 then raise exception 'FAIL: anon cannot read forms'; end if;
+  select count(*) into n from public.form_files where form_id = current_setting('test.form')::bigint;
+  if n <> 1 then raise exception 'FAIL: anon sees % form files, expected only the published one', n; end if;
+  begin
+    insert into public.forms (title_he) values ('זדוני');
+    raise exception 'FAIL: anon created a form';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into storage.objects (bucket_id, name) values ('forms', '1/ti-1.pdf');
+    raise exception 'FAIL: anon uploaded a form';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
+-- מתקף (לא admin): לא יוצר טופס, לא מעלה, לא משנה פרסום
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1"}', true);
+do $$
+declare n int;
+begin
+  begin
+    insert into public.forms (title_he) values ('זדוני');
+    raise exception 'FAIL: validator created a form';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into storage.objects (bucket_id, name) values ('forms', '1/ti-1.pdf');
+    raise exception 'FAIL: validator uploaded a form';
+  exception when insufficient_privilege then null;
+  end;
+  update public.form_files set published = false where form_id = current_setting('test.form')::bigint;
+  get diagnostics n = row_count;
+  if n <> 0 then raise exception 'FAIL: validator changed form publishing'; end if;
 end $$;
 reset role;
 

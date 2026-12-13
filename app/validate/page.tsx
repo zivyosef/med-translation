@@ -2,13 +2,13 @@
 // דף המתקף: רשימה עם סינון לפי נושא וסטטוס, תור "מונח אחרי מונח", ומסך תיקון.
 // כל אישור או תיקון עובר דרך review_translation בשרת, שכותבת גם ליומן.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import { he } from "@/lib/i18n/he";
 import { supabase, isConfigured } from "@/lib/supabase";
 import { load, save } from "@/lib/storage";
 import type { Lang, Status, Term, Topic, Translation } from "@/lib/types";
 import { AudioRecorder } from "@/components/AudioRecorder";
+import { BottomNav } from "@/components/BottomNav";
 import styles from "./validate.module.css";
 
 const t = he.v;
@@ -196,11 +196,7 @@ export default function ValidatePage() {
       <main>{content}</main>
       {/* בתור ובתיקון מסתירים את הניווט, כדי שכפתורי האישור יהיו ליד האגודל */}
       {mode.kind === "list" && (
-        <nav className="nav" aria-label={he.navLabel}>
-          <Link href="/">{he.nav.search}</Link>
-          <Link href="/#topics">{he.nav.topics}</Link>
-          <Link href="/validate" aria-current="page">{he.nav.validate}</Link>
-        </nav>
+        <BottomNav active="validate" />
       )}
     </div>
   );

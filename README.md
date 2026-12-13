@@ -10,6 +10,7 @@
    - `supabase/migrations/0003_reader_drafts.sql` (מתורגמנים רואים גם טיוטות AI, עם אזהרה)
    - `supabase/migrations/0004_review_translit.sql` (שמירת הגייה בעברית במסך התיקון)
    - `supabase/migrations/0005_audio.sql` (הקלטות הגייה: מקום אחסון והרשאות)
+   - `supabase/migrations/0006_forms.sql` (טפסים מתורגמים: טבלאות, מקום אחסון והרשאות)
    - `supabase/seed.sql` (50 מונחים ו-100 טיוטות, כולן בסטטוס טיוטה)
    - `supabase/tests/rls_test.sql` (בדיקת הרשאות. צריך לראות `RLS OK`. לא שומר כלום)
 2. **מפתחות**: ב-Supabase, Project Settings > API. להעתיק את ה-URL ואת ה-anon key לקובץ `.env.local` (לפי `.env.example`). לא להשתמש ב-service_role.
@@ -22,6 +23,12 @@
 update public.profiles set role = 'validator', display_name = 'השם שיופיע'
 where id = (select id from auth.users where email = 'המייל שלו');
 ```
+
+## להעלות טופס מתורגם
+1. להפוך את עצמך ל-admin (פעם אחת): כמו למעלה, עם `role = 'admin'`.
+2. להיכנס עם המייל במסך "תיקוף", ואז לעבור ל"טפסים". בתחתית יש "העלאת טופס".
+3. לבחור טופס קיים או "טופס חדש", שפה (עברית, טיגרית, אמהרית) וקובץ PDF. "לפרסם מיד" = הצוות רואה אותו מיד.
+העלאה חוזרת באותה שפה מחליפה את הקובץ הקודם.
 
 ## פיתוח מקומי
 ```

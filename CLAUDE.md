@@ -7,7 +7,8 @@ Mobile-first web app (installable PWA) that works like a translation app, scoped
 An interpreter types a term (Hebrew, English, Tigrinya or Amharic), picks a target language, and gets a **human-validated** translation,
 the clinical context of the situation, a plain-Hebrew explanation, how staff and patients say it, and interpreter/cultural notes.
 
-- **Users:** medical interpreters (Tigrinya, Amharic) who completed the course; often mid-call or at the bedside, one hand, poor connectivity.
+- **Users (primary, owner decision 2026-12-13):** medical staff (doctors, nurses, clerks) with little time and a Tigrinya/Amharic-speaking patient in front of them. Search must be instant and forgiving; first run is one tap (pick the patient's language), no sign-in.
+- **Users (secondary):** medical interpreters (Tigrinya, Amharic) who completed the course; often mid-call or at the bedside, one hand, poor connectivity.
 - **Validators:** a small set of trusted interpreters who approve or correct entries.
 - **Patients (bonus, post-MVP):** Tigrinya/Amharic speakers looking up a word they heard from staff. Not built now, but the base below is designed so adding them needs no schema or architecture change.
 - **Core value vs. generic AI:** every translation carries a provenance status. AI output is never shown as verified.
@@ -20,6 +21,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
    - Until the validation round is done (owner decision 2026-11-30), interpreters read `reader_translations`: verified/corrected rows **and AI drafts**, without drafter notes. A draft is always shown with a yellow warning "תרגום AI שעוד לא אומת על ידי מתורגמן" (icon + text), and marked in the results list. `public_translations` stays verified-only and is what patient mode will use.
    - Results list → term card: he, English (always shown, `dir="ltr" lang="en"`), translation (Ge'ez, `dir="ltr"`, `lang` set) with copy, clinical context (target language + Hebrew, each with copy), plain explanation, interpreter & cultural notes, validator + date. (`staff_says` / `patient_says` stay in the DB but are not shown on the card: owner decision 2026-11-30.)
    - Empty result: "המונח עוד לא במאגר" + (later) "suggest a term".
+   - Staff speed (2026-12-13): search box focused on open; forgiving match (typos by word length, final letters, full/defective spelling ו/י, Hebrew prefix letters ו/ה/ב/ל/מ/ש/כ; 1-2 letter queries match word starts only); Enter opens the first result; copy + play inline in each result row; "הצגה למטופל" full-screen view (translation + target-language clinical context, draft warning kept).
 2. **Validator mode**
    - Supabase Auth (magic link, email only). Role stored in `profiles.role` (`validator` | `admin`).
    - Actions per (term, language): **approve** → `status='verified'`; **correct** → new text/clinical context/note, `status='corrected'`. Every action appends a row to `translation_reviews` (audit log; never update history in place).
@@ -33,8 +35,10 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
    - Fast: results update as you type (≤100 ms on the cached dataset), last 10 looked-up terms one tap away (stored locally only).
    - Screen stays on while a term card is open (Screen Wake Lock API, with graceful fallback).
 
+5. **Translated medical forms** (owner decision 2026-12-13, scaffold now, files later): `/forms` lists forms with a PDF per language (`he` original, `ti`, `am`); missing languages show "בקרוב". Admin uploads/publishes/deletes in the same page. Only published files are shown.
+
 ### Next
-5. Browse by topic (5 course topics) + deep link from the course site "מפת הדרכים לרפואה".
+5a. Browse by topic (5 course topics) + deep link from the course site "מפת הדרכים לרפואה".
 6. **Audio:** per (term, language) recording by a validator (MediaRecorder → Supabase Storage, `audio/webm;codecs=opus`, fallback `audio/mp4` on iOS Safari). Plus Hebrew-letter transliteration field for pronunciation. No TTS for ti/am: quality is not acceptable for this use.
 7. Offline: cache the term dataset (service worker, stale-while-revalidate). Search must work with no network.
 
@@ -72,6 +76,9 @@ translations(id, term_id, lang check (lang in ('ti','am')), text, translit_he, e
              unique(term_id, lang))
 translation_reviews(id, translation_id, reviewer uuid, action ('approve'|'correct'), before jsonb, after jsonb, created_at)
 profiles(id uuid references auth.users, display_name, role ('validator'|'admin'))
+forms(id, title_he, description_he, source, topic_id null, sort, created_at)
+form_files(id, form_id, lang check (lang in ('he','ti','am')), file_path, translated_by, published bool default false,
+           uploaded_by, uploaded_at, unique(form_id, lang))
 ```
 - Seed data: `data/terms_he.json` (50 terms, Hebrew content) and `data/numbers_he.json`. AI-drafted ti/am rows are inserted with `status='draft'` only.
 - Search: `pg_trgm` index on `terms.he` and `translations.text`, or client-side search over the cached dataset (≤ a few thousand rows). Prefer client-side for MVP: fewer moving parts and offline-friendly.
@@ -84,6 +91,7 @@ profiles(id uuid references auth.users, display_name, role ('validator'|'admin')
 - `terms` insert/update/delete: `admin` only.
 - Storage bucket `audio`: public read, write/delete for validators only, path `{lang}/{term_id}-{epoch_ms}.webm` (or `.m4a` from iOS Safari). A new name per recording so a re-recording is never served from cache; the old file is deleted after the new one is linked. Linking goes only through the RPC `set_translation_audio` (security definer, writes a `translation_reviews` row with action `audio`, does not change status). Max 10 s, term only (owner decision 2026-12-06).
 - Browser uses `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` only. `service_role` is used only in local seed scripts, never in the app or CI logs.
+- `forms`, `form_files`: `select` for everyone (form_files: `published` only, admin sees all); insert/update/delete admin only. Storage bucket `forms`: public read, PDF only, ≤10 MB, write/delete admin only, path `{form_id}/{lang}-{epoch_ms}.pdf`. No patient data in any form file.
 - PII: validators' email + display name only. No patient information anywhere, including free-text notes (validators are told so in the UI).
 
 ## Stack & conventions
