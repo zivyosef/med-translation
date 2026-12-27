@@ -37,6 +37,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
 
 5. **Translated medical forms** (owner decision 2026-12-13, scaffold now, files later): `/forms` lists forms with a PDF per language (`he` original, `ti`, `am`); missing languages show "בקרוב". Admin uploads/publishes/deletes in the same page. Only published files are shown.
    - **Explanation pages pilot (2026-12-27):** `/forms/[slug]` shows a short plain-language explanation of a Hebrew consent form (he + ti/am, "הצגה למטופל"), from `data/form_guides.json`. Explanation only: signing stays on the Hebrew original. Everything is an unreviewed draft (Hebrew needs a clinician, ti/am needs an interpreter) and carries a warning. If the pilot is approved, move the content to the DB with review statuses.
+   - **Full form translation (owner decision 2026-12-27):** the bottom of each explanation page offers the full translated form as a PDF, view or download. Forms are translated one at a time, section by section (anesthesia first). Source `data/forms_full/{slug}.json` → `scripts/make_form_pdf.mjs` → `public/forms-full/{slug}-{lang}.pdf`. Reading aid only: draft warning on the PDF, no signature fields.
 
 ### Next
 5a. Browse by topic (5 course topics) + deep link from the course site "מפת הדרכים לרפואה".

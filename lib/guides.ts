@@ -17,6 +17,7 @@ export interface Guide {
   title: GuideText;
   keywords: string[];
   form: string;
+  full?: boolean; // יש תרגום מלא של הטופס (PDF) ב-public/forms-full
   sections: GuideSection[];
 }
 
@@ -40,4 +41,9 @@ export const GUIDES: Guide[] = data.guides.map((g) => ({
 
 export function findGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
+}
+
+// נוצר מ-data/forms_full על ידי scripts/make_form_pdf.mjs
+export function fullFormUrl(slug: string, lang: Lang): string {
+  return `/forms-full/${slug}-${lang}.pdf`;
 }

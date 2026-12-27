@@ -219,3 +219,7 @@ main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px;
 .guide-patient-body ul { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 23px; line-height: 1.5; }
 .guide-patient-notice { margin: 0; font-size: 19px; background: var(--header); border-radius: 12px; padding: 10px 12px; }
 .guide-close { position: sticky; bottom: 0; margin-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+.guide-full { display: flex; flex-direction: column; gap: 8px; }
+.guide-full-lang { font-weight: 700; }
+.guide-full-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guide-full-actions .btn { min-height: 56px; text-decoration: none; }
