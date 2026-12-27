@@ -36,6 +36,7 @@ the clinical context of the situation, a plain-Hebrew explanation, how staff and
    - Screen stays on while a term card is open (Screen Wake Lock API, with graceful fallback).
 
 5. **Translated medical forms** (owner decision 2026-12-13, scaffold now, files later): `/forms` lists forms with a PDF per language (`he` original, `ti`, `am`); missing languages show "בקרוב". Admin uploads/publishes/deletes in the same page. Only published files are shown.
+   - **Explanation pages pilot (2026-12-27):** `/forms/[slug]` shows a short plain-language explanation of a Hebrew consent form (he + ti/am, "הצגה למטופל"), from `data/form_guides.json`. Explanation only: signing stays on the Hebrew original. Everything is an unreviewed draft (Hebrew needs a clinician, ti/am needs an interpreter) and carries a warning. If the pilot is approved, move the content to the DB with review statuses.
 
 ### Next
 5a. Browse by topic (5 course topics) + deep link from the course site "מפת הדרכים לרפואה".
