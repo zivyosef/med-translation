@@ -58,6 +58,25 @@ export function GuideView({ guide }: { guide: Guide }) {
         ) : (
           <p className="notice">{t.pickLang}</p>
         )}
+        <section className="card">
+          <h2 className="guide-h">{t.fullTitle}</h2>
+          {guide.full ? (
+            <>
+              <p className="form-desc">{t.fullNote}</p>
+              {(lang ? [lang] : LANGS).map((l) => (
+                <div key={l} className="guide-full">
+                  <span className="guide-full-lang"><span lang={l}>{he.langs[l].native}</span> · {he.langs[l].he}</span>
+                  <div className="guide-full-actions">
+                    <a className="btn primary" href={fullFormUrl(guide.slug, l)} target="_blank" rel="noopener noreferrer" aria-label={t.fullShowIn(he.langs[l].he)}>{t.fullShow}</a>
+                    <a className="btn ghost" href={fullFormUrl(guide.slug, l)} download={`${guide.slug}-${l}-draft.pdf`} aria-label={t.fullDownloadIn(he.langs[l].he)}>{t.fullDownload}</a>
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : (
+            <p className="empty">{t.fullSoon}</p>
+          )}
+        </section>
         {guide.sections.map((s) => (
           <section key={s.key} className="card">
             <h2 className="guide-h">
@@ -75,25 +94,6 @@ export function GuideView({ guide }: { guide: Guide }) {
           </section>
         ))}
         <p className="notice">{GUIDE_NOTICE.he}</p>
-        <section className="card">
-          <h2 className="guide-h">{t.fullTitle}</h2>
-          {guide.full ? (
-            <>
-              <p className="warn" role="note">{t.fullNote}</p>
-              {(lang ? [lang] : LANGS).map((l) => (
-                <div key={l} className="guide-full">
-                  <span className="guide-full-lang"><span lang={l}>{he.langs[l].native}</span> · {he.langs[l].he}</span>
-                  <div className="guide-full-actions">
-                    <a className="btn primary" href={fullFormUrl(guide.slug, l)} target="_blank" rel="noopener noreferrer" aria-label={t.fullShowIn(he.langs[l].he)}>{t.fullShow}</a>
-                    <a className="btn ghost" href={fullFormUrl(guide.slug, l)} download={`${guide.slug}-${l}-draft.pdf`} aria-label={t.fullDownloadIn(he.langs[l].he)}>{t.fullDownload}</a>
-                  </div>
-                </div>
-              ))}
-            </>
-          ) : (
-            <p className="empty">{t.fullSoon}</p>
-          )}
-        </section>
         <p className="meta">{t.basedOn} {guide.form}</p>
       </main>
       <BottomNav active="forms" />
