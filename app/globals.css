@@ -202,3 +202,24 @@ main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px;
 .field select { width: 100%; min-height: 52px; border: 2px solid var(--line); border-radius: 12px; padding: 0 12px; background: var(--surface); font-size: 18px; }
 .check-line { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; }
 .check-line input { width: 24px; height: 24px; }
+
+/* דפי הסבר לטפסי הסכמה */
+.guide-title-tr { font-size: 22px; font-weight: 600; }
+.guide-show { min-height: 56px; font-size: 18px; }
+.guide-h { margin: 0; font-size: 20px; font-weight: 800; display: flex; flex-direction: column; gap: 2px; }
+.guide-h span { font-size: 18px; font-weight: 600; color: var(--ground); }
+.guide-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.guide-items li + li { border-top: 1px solid var(--line); padding-top: 12px; }
+.guide-items p { margin: 0; }
+.guide-tr { font-size: 19px; }
+.guide-he { font-size: 17px; color: var(--muted); }
+.show-inner.guide-patient { justify-content: flex-start; padding-bottom: 0; }
+.guide-patient-body h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.3; }
+.guide-patient-body h2 { margin: 24px 0 8px; font-size: 25px; color: var(--ground); }
+.guide-patient-body ul { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 23px; line-height: 1.5; }
+.guide-patient-notice { margin: 0; font-size: 19px; background: var(--header); border-radius: 12px; padding: 10px 12px; }
+.guide-close { position: sticky; bottom: 0; margin-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+.guide-full { display: flex; flex-direction: column; gap: 8px; }
+.guide-full-lang { font-weight: 700; }
+.guide-full-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guide-full-actions .btn { min-height: 56px; text-decoration: none; }

@@ -1,11 +1,13 @@
 "use client";
 // טפסים רפואיים מתורגמים: רשימה עם חיפוש, ולכל טופס קישור ל-PDF בכל שפה שקיימת.
 // השפה שנבחרה בדף הבית מוצגת ראשונה. admin רואה גם פאנל העלאה.
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { he } from "@/lib/i18n/he";
 import { supabase } from "@/lib/supabase";
 import { load } from "@/lib/storage";
 import { score } from "@/lib/normalize";
+import { GUIDES } from "@/lib/guides";
 import { FORM_LANGS, formUrl, loadForms } from "@/lib/forms";
 import type { FormFile, FormLang, Lang, MedForm } from "@/lib/types";
 import { BottomNav } from "@/components/BottomNav";
@@ -55,6 +57,11 @@ export default function FormsPage() {
     return forms.filter((f) => score(query, [f.title_he, f.description_he]) > 0);
   }, [forms, query]);
 
+  const guides = useMemo(
+    () => (query.trim() ? GUIDES.filter((g) => score(query, [g.title.he, g.en, g.title.ti, g.title.am, ...g.keywords]) > 0) : GUIDES),
+    [query],
+  );
+
   let body: React.ReactNode;
   if (!db) body = <p className="notice">{t.notConfigured}</p>;
   else if (!forms) body = <p className="empty">{he.loading}</p>;
@@ -94,16 +101,33 @@ export default function FormsPage() {
       <header className="top">
         <span className="app-name">{t.title}</span>
         <p className="intro">{t.intro}</p>
-        {forms && forms.length > 3 && (
-          <label className="search">
-            <span className="search-label">{t.filter}</span>
-            <span className="search-box">
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" enterKeyHint="search" />
-            </span>
-          </label>
-        )}
+        <label className="search">
+          <span className="search-label">{t.filter}</span>
+          <span className="search-box">
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" enterKeyHint="search" />
+          </span>
+        </label>
       </header>
       <main>
+        <h2 className="section-title">{he.g.listTitle}</h2>
+        <p className="intro">{he.g.listSub}</p>
+        {guides.length ? (
+          <ul className="list">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/forms/${g.slug}`} className="row row-link">
+                  <span className="row-he">{g.title.he}</span>
+                  {lang && <span lang={lang} dir="ltr" className="row-tr">{g.title[lang]}</span>}
+                  <span className="row-draft">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M12 3l10 18H2z" /><path d="M12 10v5" /><path d="M12 18v.5" /></svg>
+                    {he.g.draft}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="empty">{t.noMatch}</p>}
+        <h2 className="section-title">{he.g.filesTitle}</h2>
         {body}
         {isAdmin && forms && <FormAdmin forms={forms} files={files} onChanged={reload} />}
       </main>
